@@ -1,0 +1,961 @@
+[
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_004",
+    "status": "read",
+    "added_days_ago": 51,
+    "started_days_ago": 51,
+    "finished_days_ago": 37
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_007",
+    "status": "want_to_read",
+    "added_days_ago": 66
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_040",
+    "status": "read",
+    "added_days_ago": 74,
+    "started_days_ago": 71,
+    "finished_days_ago": 52
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_039",
+    "status": "read",
+    "added_days_ago": 15,
+    "started_days_ago": 14,
+    "finished_days_ago": 7
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_029",
+    "status": "want_to_read",
+    "added_days_ago": 25
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_038",
+    "status": "want_to_read",
+    "added_days_ago": 66
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_017",
+    "status": "read",
+    "added_days_ago": 73,
+    "started_days_ago": 72,
+    "finished_days_ago": 66
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_001",
+    "status": "read",
+    "added_days_ago": 51,
+    "started_days_ago": 48,
+    "finished_days_ago": 33
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_011",
+    "status": "want_to_read",
+    "added_days_ago": 70
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_022",
+    "status": "want_to_read",
+    "added_days_ago": 74
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_009",
+    "status": "read",
+    "added_days_ago": 37,
+    "started_days_ago": 35,
+    "finished_days_ago": 17
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_015",
+    "status": "currently_reading",
+    "added_days_ago": 75,
+    "started_days_ago": 73
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_034",
+    "status": "read",
+    "added_days_ago": 64,
+    "started_days_ago": 63,
+    "finished_days_ago": 46
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_012",
+    "status": "read",
+    "added_days_ago": 69,
+    "started_days_ago": 69,
+    "finished_days_ago": 60
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_029",
+    "status": "read",
+    "added_days_ago": 74,
+    "started_days_ago": 73,
+    "finished_days_ago": 53
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_038",
+    "status": "read",
+    "added_days_ago": 22,
+    "started_days_ago": 19,
+    "finished_days_ago": 11
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_007",
+    "status": "want_to_read",
+    "added_days_ago": 51
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_037",
+    "status": "read",
+    "added_days_ago": 61,
+    "started_days_ago": 60,
+    "finished_days_ago": 41
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_006",
+    "status": "read",
+    "added_days_ago": 25,
+    "started_days_ago": 22,
+    "finished_days_ago": 17
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_011",
+    "status": "read",
+    "added_days_ago": 50,
+    "started_days_ago": 47,
+    "finished_days_ago": 34
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_026",
+    "status": "read",
+    "added_days_ago": 71,
+    "started_days_ago": 70,
+    "finished_days_ago": 63
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_036",
+    "status": "currently_reading",
+    "added_days_ago": 20,
+    "started_days_ago": 17
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_011",
+    "status": "want_to_read",
+    "added_days_ago": 28
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_036",
+    "status": "currently_reading",
+    "added_days_ago": 39,
+    "started_days_ago": 38
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_003",
+    "status": "read",
+    "added_days_ago": 35,
+    "started_days_ago": 32,
+    "finished_days_ago": 21
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_016",
+    "status": "read",
+    "added_days_ago": 71,
+    "started_days_ago": 68,
+    "finished_days_ago": 52
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_032",
+    "status": "want_to_read",
+    "added_days_ago": 47
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_015",
+    "status": "want_to_read",
+    "added_days_ago": 39
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_028",
+    "status": "read",
+    "added_days_ago": 23,
+    "started_days_ago": 20,
+    "finished_days_ago": 7
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_009",
+    "status": "read",
+    "added_days_ago": 32,
+    "started_days_ago": 30,
+    "finished_days_ago": 10
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_026",
+    "status": "want_to_read",
+    "added_days_ago": 39
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_016",
+    "status": "read",
+    "added_days_ago": 20,
+    "started_days_ago": 18,
+    "finished_days_ago": 5
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_014",
+    "status": "read",
+    "added_days_ago": 42,
+    "started_days_ago": 42,
+    "finished_days_ago": 30
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_021",
+    "status": "currently_reading",
+    "added_days_ago": 16,
+    "started_days_ago": 13
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_005",
+    "status": "read",
+    "added_days_ago": 39,
+    "started_days_ago": 36,
+    "finished_days_ago": 20
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_015",
+    "status": "want_to_read",
+    "added_days_ago": 59
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_038",
+    "status": "want_to_read",
+    "added_days_ago": 44
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_009",
+    "status": "read",
+    "added_days_ago": 57,
+    "started_days_ago": 57,
+    "finished_days_ago": 41
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_026",
+    "status": "read",
+    "added_days_ago": 54,
+    "started_days_ago": 52,
+    "finished_days_ago": 46
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_030",
+    "status": "read",
+    "added_days_ago": 19,
+    "started_days_ago": 19,
+    "finished_days_ago": 11
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_027",
+    "status": "want_to_read",
+    "added_days_ago": 50
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_010",
+    "status": "read",
+    "added_days_ago": 28,
+    "started_days_ago": 26,
+    "finished_days_ago": 10
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_022",
+    "status": "read",
+    "added_days_ago": 62,
+    "started_days_ago": 60,
+    "finished_days_ago": 53
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_019",
+    "status": "read",
+    "added_days_ago": 23,
+    "started_days_ago": 22,
+    "finished_days_ago": 2
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_029",
+    "status": "want_to_read",
+    "added_days_ago": 41
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_019",
+    "status": "currently_reading",
+    "added_days_ago": 47,
+    "started_days_ago": 45
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_026",
+    "status": "want_to_read",
+    "added_days_ago": 59
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_001",
+    "status": "read",
+    "added_days_ago": 70,
+    "started_days_ago": 67,
+    "finished_days_ago": 55
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_039",
+    "status": "want_to_read",
+    "added_days_ago": 16
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_021",
+    "status": "currently_reading",
+    "added_days_ago": 22,
+    "started_days_ago": 20
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_038",
+    "status": "read",
+    "added_days_ago": 45,
+    "started_days_ago": 44,
+    "finished_days_ago": 38
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_027",
+    "status": "read",
+    "added_days_ago": 39,
+    "started_days_ago": 37,
+    "finished_days_ago": 33
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_032",
+    "status": "read",
+    "added_days_ago": 32,
+    "started_days_ago": 32,
+    "finished_days_ago": 27
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_035",
+    "status": "currently_reading",
+    "added_days_ago": 36,
+    "started_days_ago": 35
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_034",
+    "status": "want_to_read",
+    "added_days_ago": 49
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_018",
+    "status": "read",
+    "added_days_ago": 57,
+    "started_days_ago": 56,
+    "finished_days_ago": 41
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_040",
+    "status": "read",
+    "added_days_ago": 33,
+    "started_days_ago": 33,
+    "finished_days_ago": 25
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_037",
+    "status": "want_to_read",
+    "added_days_ago": 21
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_004",
+    "status": "read",
+    "added_days_ago": 50,
+    "started_days_ago": 50,
+    "finished_days_ago": 36
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_017",
+    "status": "want_to_read",
+    "added_days_ago": 56
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_029",
+    "status": "read",
+    "added_days_ago": 23,
+    "started_days_ago": 20,
+    "finished_days_ago": 8
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_032",
+    "status": "want_to_read",
+    "added_days_ago": 75
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_013",
+    "status": "read",
+    "added_days_ago": 34,
+    "started_days_ago": 33,
+    "finished_days_ago": 16
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_006",
+    "status": "read",
+    "added_days_ago": 31,
+    "started_days_ago": 28,
+    "finished_days_ago": 21
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_019",
+    "status": "read",
+    "added_days_ago": 46,
+    "started_days_ago": 45,
+    "finished_days_ago": 32
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_007",
+    "status": "currently_reading",
+    "added_days_ago": 27,
+    "started_days_ago": 25
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_027",
+    "status": "want_to_read",
+    "added_days_ago": 38
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_031",
+    "status": "read",
+    "added_days_ago": 54,
+    "started_days_ago": 54,
+    "finished_days_ago": 39
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_019",
+    "status": "currently_reading",
+    "added_days_ago": 65,
+    "started_days_ago": 62
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_024",
+    "status": "want_to_read",
+    "added_days_ago": 73
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_014",
+    "status": "read",
+    "added_days_ago": 16,
+    "started_days_ago": 15,
+    "finished_days_ago": 9
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_018",
+    "status": "read",
+    "added_days_ago": 59,
+    "started_days_ago": 59,
+    "finished_days_ago": 39
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_004",
+    "status": "want_to_read",
+    "added_days_ago": 71
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_033",
+    "status": "read",
+    "added_days_ago": 33,
+    "started_days_ago": 31,
+    "finished_days_ago": 26
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_022",
+    "status": "read",
+    "added_days_ago": 65,
+    "started_days_ago": 65,
+    "finished_days_ago": 57
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_032",
+    "status": "read",
+    "added_days_ago": 73,
+    "started_days_ago": 71,
+    "finished_days_ago": 53
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_025",
+    "status": "want_to_read",
+    "added_days_ago": 16
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_006",
+    "status": "want_to_read",
+    "added_days_ago": 50
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_020",
+    "status": "want_to_read",
+    "added_days_ago": 23
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_011",
+    "status": "want_to_read",
+    "added_days_ago": 53
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_030",
+    "status": "read",
+    "added_days_ago": 55,
+    "started_days_ago": 53,
+    "finished_days_ago": 45
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_017",
+    "status": "want_to_read",
+    "added_days_ago": 25
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_010",
+    "status": "want_to_read",
+    "added_days_ago": 39
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_023",
+    "status": "read",
+    "added_days_ago": 42,
+    "started_days_ago": 41,
+    "finished_days_ago": 25
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_028",
+    "status": "read",
+    "added_days_ago": 53,
+    "started_days_ago": 51,
+    "finished_days_ago": 36
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_008",
+    "status": "want_to_read",
+    "added_days_ago": 30
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_025",
+    "status": "read",
+    "added_days_ago": 19,
+    "started_days_ago": 19,
+    "finished_days_ago": 8
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_032",
+    "status": "read",
+    "added_days_ago": 35,
+    "started_days_ago": 35,
+    "finished_days_ago": 27
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_034",
+    "status": "read",
+    "added_days_ago": 58,
+    "started_days_ago": 58,
+    "finished_days_ago": 41
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_003",
+    "status": "want_to_read",
+    "added_days_ago": 33
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_001",
+    "status": "read",
+    "added_days_ago": 75,
+    "started_days_ago": 74,
+    "finished_days_ago": 60
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_009",
+    "status": "want_to_read",
+    "added_days_ago": 51
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_024",
+    "status": "currently_reading",
+    "added_days_ago": 68,
+    "started_days_ago": 65
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_027",
+    "status": "read",
+    "added_days_ago": 39,
+    "started_days_ago": 38,
+    "finished_days_ago": 32
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_031",
+    "status": "read",
+    "added_days_ago": 67,
+    "started_days_ago": 66,
+    "finished_days_ago": 50
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_016",
+    "status": "want_to_read",
+    "added_days_ago": 62
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_029",
+    "status": "read",
+    "added_days_ago": 70,
+    "started_days_ago": 68,
+    "finished_days_ago": 54
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_013",
+    "status": "read",
+    "added_days_ago": 18,
+    "started_days_ago": 16,
+    "finished_days_ago": 5
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_014",
+    "status": "read",
+    "added_days_ago": 71,
+    "started_days_ago": 69,
+    "finished_days_ago": 49
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_034",
+    "status": "read",
+    "added_days_ago": 24,
+    "started_days_ago": 22,
+    "finished_days_ago": 10
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_021",
+    "status": "want_to_read",
+    "added_days_ago": 70
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_020",
+    "status": "currently_reading",
+    "added_days_ago": 14,
+    "started_days_ago": 13
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_008",
+    "status": "want_to_read",
+    "added_days_ago": 31
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_006",
+    "status": "read",
+    "added_days_ago": 72,
+    "started_days_ago": 71,
+    "finished_days_ago": 58
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_005",
+    "status": "read",
+    "added_days_ago": 43,
+    "started_days_ago": 42,
+    "finished_days_ago": 25
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_031",
+    "status": "read",
+    "added_days_ago": 39,
+    "started_days_ago": 36,
+    "finished_days_ago": 32
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_017",
+    "status": "want_to_read",
+    "added_days_ago": 15
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_039",
+    "status": "read",
+    "added_days_ago": 33,
+    "started_days_ago": 33,
+    "finished_days_ago": 19
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_036",
+    "status": "currently_reading",
+    "added_days_ago": 33,
+    "started_days_ago": 30
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_004",
+    "status": "read",
+    "added_days_ago": 26,
+    "started_days_ago": 26,
+    "finished_days_ago": 10
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_033",
+    "status": "read",
+    "added_days_ago": 59,
+    "started_days_ago": 59,
+    "finished_days_ago": 48
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_010",
+    "status": "currently_reading",
+    "added_days_ago": 57,
+    "started_days_ago": 54
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_038",
+    "status": "want_to_read",
+    "added_days_ago": 16
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_020",
+    "status": "read",
+    "added_days_ago": 33,
+    "started_days_ago": 32,
+    "finished_days_ago": 14
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_040",
+    "status": "read",
+    "added_days_ago": 41,
+    "started_days_ago": 38,
+    "finished_days_ago": 21
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_001",
+    "status": "currently_reading",
+    "added_days_ago": 34,
+    "started_days_ago": 33
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_003",
+    "status": "read",
+    "added_days_ago": 37,
+    "started_days_ago": 35,
+    "finished_days_ago": 20
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_021",
+    "status": "read",
+    "added_days_ago": 28,
+    "started_days_ago": 27,
+    "finished_days_ago": 9
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_011",
+    "status": "read",
+    "added_days_ago": 53,
+    "started_days_ago": 52,
+    "finished_days_ago": 34
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_002",
+    "status": "currently_reading",
+    "added_days_ago": 55,
+    "started_days_ago": 53
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_022",
+    "status": "read",
+    "added_days_ago": 14,
+    "started_days_ago": 12,
+    "finished_days_ago": 2
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_004",
+    "status": "currently_reading",
+    "added_days_ago": 34,
+    "started_days_ago": 32
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_039",
+    "status": "want_to_read",
+    "added_days_ago": 13
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_013",
+    "status": "currently_reading",
+    "added_days_ago": 26,
+    "started_days_ago": 26
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_027",
+    "status": "read",
+    "added_days_ago": 51,
+    "started_days_ago": 50,
+    "finished_days_ago": 34
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_025",
+    "status": "read",
+    "added_days_ago": 49,
+    "started_days_ago": 48,
+    "finished_days_ago": 33
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_019",
+    "status": "read",
+    "added_days_ago": 20,
+    "started_days_ago": 17,
+    "finished_days_ago": 6
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_011",
+    "status": "read",
+    "added_days_ago": 64,
+    "started_days_ago": 61,
+    "finished_days_ago": 49
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_017",
+    "status": "want_to_read",
+    "added_days_ago": 25
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_038",
+    "status": "currently_reading",
+    "added_days_ago": 15,
+    "started_days_ago": 14
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_022",
+    "status": "read",
+    "added_days_ago": 49,
+    "started_days_ago": 46,
+    "finished_days_ago": 36
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_018",
+    "status": "currently_reading",
+    "added_days_ago": 33,
+    "started_days_ago": 33
+  }
+]

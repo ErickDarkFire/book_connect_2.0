@@ -1,0 +1,387 @@
+[
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_004",
+    "rating": 4,
+    "text": "Solid and memorable. The world-building feels rich and lived in, and the magic has real rules. Happy I picked it up.",
+    "days_ago": 36
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_040",
+    "rating": 4,
+    "text": "",
+    "days_ago": 51
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_017",
+    "rating": 3,
+    "text": "Good ideas but uneven. The dread builds slowly and the atmosphere stayed with me for days. Not bad overall.",
+    "days_ago": 64
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_001",
+    "rating": 5,
+    "text": "Absolutely loved it. The world-building feels rich and lived in, and the magic has real rules. Highly recommended.",
+    "days_ago": 31
+  },
+  {
+    "user_id": "usr_001",
+    "book_id": "bk_009",
+    "rating": 2,
+    "text": "Not what I expected and not for me. The ideas are big and the science feels thoughtful rather than decorative. I would not pick it up again.",
+    "days_ago": 16
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_012",
+    "rating": 3,
+    "text": "Mixed feelings about this one. The clues are fairly planted and the ending reframes everything that came before. Not bad overall.",
+    "days_ago": 60
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_029",
+    "rating": 4,
+    "text": "",
+    "days_ago": 51
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_006",
+    "rating": 5,
+    "text": "Absolutely loved it. The ideas are big and the science feels thoughtful rather than decorative. Highly recommended.",
+    "days_ago": 15
+  },
+  {
+    "user_id": "usr_002",
+    "book_id": "bk_026",
+    "rating": 5,
+    "text": "One of my favorite reads this year. Gloomy settings and creeping unease give it a wonderfully eerie mood. Give it a try.",
+    "days_ago": 63
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_003",
+    "rating": 3,
+    "text": "Mixed feelings about this one. The world-building feels rich and lived in, and the magic has real rules. Maybe worth trying if the premise appeals to you.",
+    "days_ago": 20
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_016",
+    "rating": 5,
+    "text": "One of my favorite reads this year. The clues are fairly planted and the ending reframes everything that came before. Highly recommended.",
+    "days_ago": 50
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_028",
+    "rating": 2,
+    "text": "It let me down. The society it imagines is unsettling because it feels close to home. I would not pick it up again.",
+    "days_ago": 7
+  },
+  {
+    "user_id": "usr_003",
+    "book_id": "bk_009",
+    "rating": 2,
+    "text": "It let me down. The ideas are big and the science feels thoughtful rather than decorative. Probably better for a different reader.",
+    "days_ago": 8
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_016",
+    "rating": 4,
+    "text": "A strong read with a few slow moments. The clues are fairly planted and the ending reframes everything that came before. I would recommend it.",
+    "days_ago": 5
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_014",
+    "rating": 3,
+    "text": "Mixed feelings about this one. The clues are fairly planted and the ending reframes everything that came before. Not bad overall.",
+    "days_ago": 29
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_026",
+    "rating": 4,
+    "text": "Really enjoyed this one. Gloomy settings and creeping unease give it a wonderfully eerie mood. Happy I picked it up.",
+    "days_ago": 45
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_030",
+    "rating": 4,
+    "text": "A strong read with a few slow moments. The society it imagines is unsettling because it feels close to home. Happy I picked it up.",
+    "days_ago": 9
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_010",
+    "rating": 4,
+    "text": "Really enjoyed this one. The ideas are big and the science feels thoughtful rather than decorative. Worth your time.",
+    "days_ago": 10
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_022",
+    "rating": 5,
+    "text": "One of my favorite reads this year. It is easy to see why it is still read; the themes remain relevant. I will be rereading it.",
+    "days_ago": 52
+  },
+  {
+    "user_id": "usr_004",
+    "book_id": "bk_019",
+    "rating": 3,
+    "text": "Mixed feelings about this one. The dread builds slowly and the atmosphere stayed with me for days. Not bad overall.",
+    "days_ago": 0
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_001",
+    "rating": 3,
+    "text": "It was fine, though it did not fully grab me. The world-building feels rich and lived in, and the magic has real rules. Not bad overall.",
+    "days_ago": 53
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_032",
+    "rating": 3,
+    "text": "Mixed feelings about this one. The period details are vivid and the characters feel real. Maybe worth trying if the premise appeals to you.",
+    "days_ago": 25
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_018",
+    "rating": 2,
+    "text": "It let me down. The dread builds slowly and the atmosphere stayed with me for days. Probably better for a different reader.",
+    "days_ago": 40
+  },
+  {
+    "user_id": "usr_005",
+    "book_id": "bk_040",
+    "rating": 4,
+    "text": "Really enjoyed this one. It is easy to see why it is still read; the themes remain relevant. Happy I picked it up.",
+    "days_ago": 23
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_004",
+    "rating": 3,
+    "text": "It was fine, though it did not fully grab me. The world-building feels rich and lived in, and the magic has real rules. Not bad overall.",
+    "days_ago": 34
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_029",
+    "rating": 3,
+    "text": "Mixed feelings about this one. The society it imagines is unsettling because it feels close to home. Not bad overall.",
+    "days_ago": 7
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_013",
+    "rating": 3,
+    "text": "Mixed feelings about this one. The tension never lets up and the twists genuinely surprised me. Not bad overall.",
+    "days_ago": 14
+  },
+  {
+    "user_id": "usr_006",
+    "book_id": "bk_006",
+    "rating": 4,
+    "text": "A strong read with a few slow moments. The ideas are big and the science feels thoughtful rather than decorative. I would recommend it.",
+    "days_ago": 20
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_031",
+    "rating": 5,
+    "text": "One of my favorite reads this year. The relationship feels earned and the emotional moments land. Highly recommended.",
+    "days_ago": 38
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_014",
+    "rating": 1,
+    "text": "I could not connect with it at all. The clues are fairly planted and the ending reframes everything that came before. Not for me.",
+    "days_ago": 7
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_018",
+    "rating": 3,
+    "text": "It was fine, though it did not fully grab me. The dread builds slowly and the atmosphere stayed with me for days. Maybe worth trying if the premise appeals to you.",
+    "days_ago": 38
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_033",
+    "rating": 4,
+    "text": "Solid and memorable. The relationship feels earned and the emotional moments land. Worth your time.",
+    "days_ago": 26
+  },
+  {
+    "user_id": "usr_007",
+    "book_id": "bk_022",
+    "rating": 3,
+    "text": "Mixed feelings about this one. It is easy to see why it is still read; the themes remain relevant. Not bad overall.",
+    "days_ago": 56
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_030",
+    "rating": 4,
+    "text": "A strong read with a few slow moments. The society it imagines is unsettling because it feels close to home. Happy I picked it up.",
+    "days_ago": 43
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_023",
+    "rating": 4,
+    "text": "A strong read with a few slow moments. The society it imagines is unsettling because it feels close to home. Happy I picked it up.",
+    "days_ago": 24
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_028",
+    "rating": 4,
+    "text": "Solid and memorable. The society it imagines is unsettling because it feels close to home. Happy I picked it up.",
+    "days_ago": 34
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_025",
+    "rating": 1,
+    "text": "I could not connect with it at all. It is easy to see why it is still read; the themes remain relevant. Not for me.",
+    "days_ago": 8
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_032",
+    "rating": 3,
+    "text": "Good ideas but uneven. The period details are vivid and the characters feel real. Maybe worth trying if the premise appeals to you.",
+    "days_ago": 26
+  },
+  {
+    "user_id": "usr_008",
+    "book_id": "bk_034",
+    "rating": 3,
+    "text": "",
+    "days_ago": 41
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_001",
+    "rating": 1,
+    "text": "I could not connect with it at all. The world-building feels rich and lived in, and the magic has real rules. Not for me.",
+    "days_ago": 59
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_027",
+    "rating": 3,
+    "text": "Good ideas but uneven. The prose is dreamlike and the strange events are told with total calm. Maybe worth trying if the premise appeals to you.",
+    "days_ago": 32
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_031",
+    "rating": 2,
+    "text": "It let me down. The relationship feels earned and the emotional moments land. Probably better for a different reader.",
+    "days_ago": 49
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_029",
+    "rating": 4,
+    "text": "Solid and memorable. The society it imagines is unsettling because it feels close to home. Worth your time.",
+    "days_ago": 53
+  },
+  {
+    "user_id": "usr_009",
+    "book_id": "bk_034",
+    "rating": 3,
+    "text": "Mixed feelings about this one. Clear writing and useful ideas that changed how I think about the topic. Maybe worth trying if the premise appeals to you.",
+    "days_ago": 9
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_006",
+    "rating": 3,
+    "text": "It was fine, though it did not fully grab me. The ideas are big and the science feels thoughtful rather than decorative. Not bad overall.",
+    "days_ago": 57
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_005",
+    "rating": 4,
+    "text": "A strong read with a few slow moments. The ideas are big and the science feels thoughtful rather than decorative. I would recommend it.",
+    "days_ago": 23
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_031",
+    "rating": 2,
+    "text": "It let me down. The relationship feels earned and the emotional moments land. Probably better for a different reader.",
+    "days_ago": 31
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_004",
+    "rating": 5,
+    "text": "One of my favorite reads this year. The world-building feels rich and lived in, and the magic has real rules. Highly recommended.",
+    "days_ago": 8
+  },
+  {
+    "user_id": "usr_010",
+    "book_id": "bk_033",
+    "rating": 1,
+    "text": "I could not connect with it at all. The relationship feels earned and the emotional moments land. Not for me.",
+    "days_ago": 46
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_040",
+    "rating": 5,
+    "text": "I could not put it down. It is easy to see why it is still read; the themes remain relevant. Highly recommended.",
+    "days_ago": 20
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_003",
+    "rating": 4,
+    "text": "Really enjoyed this one. The world-building feels rich and lived in, and the magic has real rules. Worth your time.",
+    "days_ago": 19
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_011",
+    "rating": 5,
+    "text": "Absolutely loved it. The clues are fairly planted and the ending reframes everything that came before. Give it a try.",
+    "days_ago": 33
+  },
+  {
+    "user_id": "usr_011",
+    "book_id": "bk_022",
+    "rating": 2,
+    "text": "",
+    "days_ago": 0
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_025",
+    "rating": 5,
+    "text": "Absolutely loved it. It is easy to see why it is still read; the themes remain relevant. Highly recommended.",
+    "days_ago": 32
+  },
+  {
+    "user_id": "usr_012",
+    "book_id": "bk_019",
+    "rating": 4,
+    "text": "",
+    "days_ago": 5
+  }
+]

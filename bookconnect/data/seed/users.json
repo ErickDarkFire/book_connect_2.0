@@ -1,0 +1,194 @@
+[
+  {
+    "_id": "usr_001",
+    "username": "lucia_m",
+    "email": "lucia.m@example.com",
+    "display_name": "Lucia Morales",
+    "bio": "Fantasy fan and weekend reader.",
+    "favorite_genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "preferences": {
+      "language": "es",
+      "theme": "light"
+    },
+    "created_days_ago": 100
+  },
+  {
+    "_id": "usr_002",
+    "username": "diego_r",
+    "email": "diego.r@example.com",
+    "display_name": "Diego Ramirez",
+    "bio": "Engineer who reads sci-fi on the bus.",
+    "favorite_genres": [
+      "Science Fiction",
+      "Technology"
+    ],
+    "preferences": {
+      "language": "es",
+      "theme": "light"
+    },
+    "created_days_ago": 136
+  },
+  {
+    "_id": "usr_003",
+    "username": "sofia_k",
+    "email": "sofia.k@example.com",
+    "display_name": "Sofia Kuri",
+    "bio": "Always guessing the culprit too early.",
+    "favorite_genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "preferences": {
+      "language": "en",
+      "theme": "light"
+    },
+    "created_days_ago": 137
+  },
+  {
+    "_id": "usr_004",
+    "username": "marco_t",
+    "email": "marco.t@example.com",
+    "display_name": "Marco Torres",
+    "bio": "I read horror with the lights on.",
+    "favorite_genres": [
+      "Horror",
+      "Gothic"
+    ],
+    "preferences": {
+      "language": "es",
+      "theme": "dark"
+    },
+    "created_days_ago": 130
+  },
+  {
+    "_id": "usr_005",
+    "username": "valeria_n",
+    "email": "valeria.n@example.com",
+    "display_name": "Valeria Navarro",
+    "bio": "Latin American literature enthusiast.",
+    "favorite_genres": [
+      "Magical Realism",
+      "Literary Fiction"
+    ],
+    "preferences": {
+      "language": "es",
+      "theme": "dark"
+    },
+    "created_days_ago": 128
+  },
+  {
+    "_id": "usr_006",
+    "username": "andres_p",
+    "email": "andres.p@example.com",
+    "display_name": "Andres Perez",
+    "bio": "Curious about how things came to be.",
+    "favorite_genres": [
+      "Non-Fiction",
+      "History"
+    ],
+    "preferences": {
+      "language": "es",
+      "theme": "dark"
+    },
+    "created_days_ago": 95
+  },
+  {
+    "_id": "usr_007",
+    "username": "camila_h",
+    "email": "camila.h@example.com",
+    "display_name": "Camila Herrera",
+    "bio": "Hopeless romantic with a long to-read list.",
+    "favorite_genres": [
+      "Romance",
+      "Historical Fiction"
+    ],
+    "preferences": {
+      "language": "en",
+      "theme": "light"
+    },
+    "created_days_ago": 119
+  },
+  {
+    "_id": "usr_008",
+    "username": "javier_s",
+    "email": "javier.s@example.com",
+    "display_name": "Javier Salinas",
+    "bio": "Futures that go wrong are my favorite.",
+    "favorite_genres": [
+      "Dystopian",
+      "Science Fiction"
+    ],
+    "preferences": {
+      "language": "es",
+      "theme": "light"
+    },
+    "created_days_ago": 87
+  },
+  {
+    "_id": "usr_009",
+    "username": "renata_g",
+    "email": "renata.g@example.com",
+    "display_name": "Renata Guzman",
+    "bio": "Rereading classics one decade at a time.",
+    "favorite_genres": [
+      "Classic",
+      "Literary Fiction"
+    ],
+    "preferences": {
+      "language": "en",
+      "theme": "dark"
+    },
+    "created_days_ago": 132
+  },
+  {
+    "_id": "usr_010",
+    "username": "mateo_l",
+    "email": "mateo.l@example.com",
+    "display_name": "Mateo Lara",
+    "bio": "Database nerd and habit builder.",
+    "favorite_genres": [
+      "Technology",
+      "Non-Fiction"
+    ],
+    "preferences": {
+      "language": "en",
+      "theme": "light"
+    },
+    "created_days_ago": 108
+  },
+  {
+    "_id": "usr_011",
+    "username": "daniela_c",
+    "email": "daniela.c@example.com",
+    "display_name": "Daniela Cruz",
+    "bio": "Dragons and detectives, equally.",
+    "favorite_genres": [
+      "Fantasy",
+      "Mystery"
+    ],
+    "preferences": {
+      "language": "es",
+      "theme": "light"
+    },
+    "created_days_ago": 132
+  },
+  {
+    "_id": "usr_012",
+    "username": "pablo_v",
+    "email": "pablo.v@example.com",
+    "display_name": "Pablo Vega",
+    "bio": "Night owl who prefers page-turners.",
+    "favorite_genres": [
+      "Thriller",
+      "Horror"
+    ],
+    "preferences": {
+      "language": "es",
+      "theme": "dark"
+    },
+    "created_days_ago": 123
+  }
+]

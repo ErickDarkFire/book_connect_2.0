@@ -1,0 +1,50 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: bookconnect-mongodb
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  cassandra:
+    image: cassandra:4.1
+    container_name: bookconnect-cassandra
+    ports:
+      - "${CASSANDRA_PORT:-9042}:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=bookconnect
+      - MAX_HEAP_SIZE=512M
+      - HEAP_NEWSIZE=128M
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'DESCRIBE KEYSPACES' || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: bookconnect-chromadb
+    ports:
+      - "${CHROMA_PORT:-8000}:8000"
+    volumes:
+      - chroma_data:/data
+
+  dgraph:
+    image: dgraph/standalone:latest
+    container_name: bookconnect-dgraph
+    ports:
+      - "8080:8080"
+      - "9080:9080"
+      - "8000:8000"
+    volumes:
+      - dgraph_data:/dgraph
+
+volumes:
+  mongo_data:
+  cassandra_data:
+  chroma_data:
+  dgraph_data:

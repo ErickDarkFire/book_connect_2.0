@@ -1,0 +1,697 @@
+[
+  {
+    "_id": "bk_001",
+    "title": "The Hobbit",
+    "authors": [
+      "J.R.R. Tolkien"
+    ],
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "published_year": 1937,
+    "page_count": 310,
+    "description": "A comfortable homebody is pulled into a quest with a company of dwarves to win back a mountain treasure guarded by a dragon. Riddles, goblins and a magic ring turn him into an unlikely hero.",
+    "tags": [
+      "fantasy",
+      "adventure"
+    ]
+  },
+  {
+    "_id": "bk_002",
+    "title": "A Wizard of Earthsea",
+    "authors": [
+      "Ursula K. Le Guin"
+    ],
+    "genres": [
+      "Fantasy"
+    ],
+    "published_year": 1968,
+    "page_count": 183,
+    "description": "A proud young mage releases a dark shadow while showing off his power. He must cross a world of islands to face it and learn that every spell has a price.",
+    "tags": [
+      "fantasy"
+    ]
+  },
+  {
+    "_id": "bk_003",
+    "title": "The Name of the Wind",
+    "authors": [
+      "Patrick Rothfuss"
+    ],
+    "genres": [
+      "Fantasy"
+    ],
+    "published_year": 2007,
+    "page_count": 662,
+    "description": "An innkeeper with a hidden past tells the story of his youth: orphaned, brilliant, poor, and determined to enter a university of magic while chasing the truth about the legends that surround him.",
+    "tags": [
+      "fantasy"
+    ]
+  },
+  {
+    "_id": "bk_004",
+    "title": "Mistborn: The Final Empire",
+    "authors": [
+      "Brandon Sanderson"
+    ],
+    "genres": [
+      "Fantasy"
+    ],
+    "published_year": 2006,
+    "page_count": 541,
+    "description": "In a land of ash where an immortal tyrant rules, a street thief discovers she can burn metals for superhuman powers and joins a crew planning the impossible heist: overthrowing a god-emperor.",
+    "tags": [
+      "fantasy"
+    ]
+  },
+  {
+    "_id": "bk_005",
+    "title": "Dune",
+    "authors": [
+      "Frank Herbert"
+    ],
+    "genres": [
+      "Science Fiction"
+    ],
+    "published_year": 1965,
+    "page_count": 412,
+    "description": "A noble family takes control of a desert planet that is the only source of the most valuable substance in the universe. Betrayal, ecology, religion and prophecy collide as the heir fights to survive.",
+    "tags": [
+      "science-fiction"
+    ]
+  },
+  {
+    "_id": "bk_006",
+    "title": "The Left Hand of Darkness",
+    "authors": [
+      "Ursula K. Le Guin"
+    ],
+    "genres": [
+      "Science Fiction"
+    ],
+    "published_year": 1969,
+    "page_count": 304,
+    "description": "An envoy travels to a frozen world whose people have no fixed gender, trying to convince them to join a federation of planets. A trek across the ice becomes a study of trust and difference.",
+    "tags": [
+      "science-fiction"
+    ]
+  },
+  {
+    "_id": "bk_007",
+    "title": "Project Hail Mary",
+    "authors": [
+      "Andy Weir"
+    ],
+    "genres": [
+      "Science Fiction"
+    ],
+    "published_year": 2021,
+    "page_count": 476,
+    "description": "A man wakes alone on a spaceship with no memory, slowly remembering that he is humanity's last hope to stop a star-dimming microbe. Problem solving, science humor and an unexpected friendship drive the story.",
+    "tags": [
+      "science-fiction"
+    ]
+  },
+  {
+    "_id": "bk_008",
+    "title": "Neuromancer",
+    "authors": [
+      "William Gibson"
+    ],
+    "genres": [
+      "Science Fiction",
+      "Cyberpunk"
+    ],
+    "published_year": 1984,
+    "page_count": 271,
+    "description": "A washed-up hacker is hired for one last job inside a global computer network, controlled by an employer whose motives he cannot see. Neon cities, corporations and artificial minds define the genre.",
+    "tags": [
+      "science-fiction",
+      "cyberpunk"
+    ]
+  },
+  {
+    "_id": "bk_009",
+    "title": "The Martian",
+    "authors": [
+      "Andy Weir"
+    ],
+    "genres": [
+      "Science Fiction"
+    ],
+    "published_year": 2011,
+    "page_count": 369,
+    "description": "An astronaut is stranded on Mars after his crew leaves him for dead. With limited supplies and sharp humor he uses botany, chemistry and engineering to stay alive until a rescue is possible.",
+    "tags": [
+      "science-fiction"
+    ]
+  },
+  {
+    "_id": "bk_010",
+    "title": "Foundation",
+    "authors": [
+      "Isaac Asimov"
+    ],
+    "genres": [
+      "Science Fiction"
+    ],
+    "published_year": 1951,
+    "page_count": 255,
+    "description": "A mathematician predicts the fall of a galactic empire and sets up a colony of scholars to shorten the dark age that follows. Political schemes play out across centuries.",
+    "tags": [
+      "science-fiction"
+    ]
+  },
+  {
+    "_id": "bk_011",
+    "title": "And Then There Were None",
+    "authors": [
+      "Agatha Christie"
+    ],
+    "genres": [
+      "Mystery"
+    ],
+    "published_year": 1939,
+    "page_count": 272,
+    "description": "Ten strangers are invited to an isolated island and accused of past crimes. One by one they die following an old nursery rhyme, and each survivor begins to suspect the others.",
+    "tags": [
+      "mystery"
+    ]
+  },
+  {
+    "_id": "bk_012",
+    "title": "The Girl with the Dragon Tattoo",
+    "authors": [
+      "Stieg Larsson"
+    ],
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "published_year": 2005,
+    "page_count": 465,
+    "description": "A disgraced journalist and a brilliant, antisocial hacker investigate a decades-old disappearance inside a powerful industrial family, uncovering secrets that someone will kill to protect.",
+    "tags": [
+      "mystery",
+      "thriller"
+    ]
+  },
+  {
+    "_id": "bk_013",
+    "title": "Gone Girl",
+    "authors": [
+      "Gillian Flynn"
+    ],
+    "genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "published_year": 2012,
+    "page_count": 422,
+    "description": "On their anniversary a woman vanishes and her husband becomes the prime suspect. Alternating narrators and a shocking mid-story reversal make you doubt everything you were told.",
+    "tags": [
+      "thriller",
+      "mystery"
+    ]
+  },
+  {
+    "_id": "bk_014",
+    "title": "The Hound of the Baskervilles",
+    "authors": [
+      "Arthur Conan Doyle"
+    ],
+    "genres": [
+      "Mystery",
+      "Classic"
+    ],
+    "published_year": 1902,
+    "page_count": 256,
+    "description": "A detective and his friend investigate a family curse involving a spectral hound that haunts the foggy moors. Rational deduction faces a legend that seems supernatural.",
+    "tags": [
+      "mystery",
+      "classic"
+    ]
+  },
+  {
+    "_id": "bk_015",
+    "title": "In the Woods",
+    "authors": [
+      "Tana French"
+    ],
+    "genres": [
+      "Mystery"
+    ],
+    "published_year": 2007,
+    "page_count": 429,
+    "description": "A detective who survived a childhood trauma in the same forest is assigned a new murder case there. The investigation stirs buried memories and personal obsession.",
+    "tags": [
+      "mystery"
+    ]
+  },
+  {
+    "_id": "bk_016",
+    "title": "The Murder of Roger Ackroyd",
+    "authors": [
+      "Agatha Christie"
+    ],
+    "genres": [
+      "Mystery",
+      "Classic"
+    ],
+    "published_year": 1926,
+    "page_count": 312,
+    "description": "In a quiet English village a wealthy man is found dead, and a retired detective now growing vegetables weighs every neighbor's alibi. The solution arrives as a shock that changes how the whole story was told.",
+    "tags": [
+      "mystery",
+      "classic"
+    ]
+  },
+  {
+    "_id": "bk_017",
+    "title": "The Shining",
+    "authors": [
+      "Stephen King"
+    ],
+    "genres": [
+      "Horror"
+    ],
+    "published_year": 1977,
+    "page_count": 447,
+    "description": "A struggling writer takes a winter caretaker job at an isolated mountain hotel with his family. The empty building slowly breaks him while his young son sees what the hotel remembers.",
+    "tags": [
+      "horror"
+    ]
+  },
+  {
+    "_id": "bk_018",
+    "title": "Dracula",
+    "authors": [
+      "Bram Stoker"
+    ],
+    "genres": [
+      "Horror",
+      "Classic"
+    ],
+    "published_year": 1897,
+    "page_count": 418,
+    "description": "Told through letters and diary entries, a young solicitor's trip to Transylvania unleashes an ancient count on England, and a band of friends races to stop him.",
+    "tags": [
+      "horror",
+      "classic"
+    ]
+  },
+  {
+    "_id": "bk_019",
+    "title": "Mexican Gothic",
+    "authors": [
+      "Silvia Moreno-Garcia"
+    ],
+    "genres": [
+      "Horror",
+      "Gothic"
+    ],
+    "published_year": 2020,
+    "page_count": 301,
+    "description": "A socialite travels to a decaying mansion in the Mexican mountains to check on her newly married cousin. The house, its dreams and its secretive family have a hold on everyone inside.",
+    "tags": [
+      "horror",
+      "gothic"
+    ]
+  },
+  {
+    "_id": "bk_020",
+    "title": "One Hundred Years of Solitude",
+    "authors": [
+      "Gabriel Garcia Marquez"
+    ],
+    "genres": [
+      "Magical Realism",
+      "Literary Fiction"
+    ],
+    "published_year": 1967,
+    "page_count": 417,
+    "description": "Seven generations of the Buendia family live, love and repeat their mistakes in the town of Macondo, where miracles, wars and plagues of insomnia are treated as everyday events.",
+    "tags": [
+      "magical-realism",
+      "literary-fiction"
+    ]
+  },
+  {
+    "_id": "bk_021",
+    "title": "Pedro Paramo",
+    "authors": [
+      "Juan Rulfo"
+    ],
+    "genres": [
+      "Magical Realism",
+      "Literary Fiction"
+    ],
+    "published_year": 1955,
+    "page_count": 124,
+    "description": "A man travels to a silent village to find his father and discovers that its streets are full of whispering voices of the dead. Fragmented timelines reveal a ruthless landowner.",
+    "tags": [
+      "magical-realism",
+      "literary-fiction"
+    ]
+  },
+  {
+    "_id": "bk_022",
+    "title": "To Kill a Mockingbird",
+    "authors": [
+      "Harper Lee"
+    ],
+    "genres": [
+      "Classic",
+      "Literary Fiction"
+    ],
+    "published_year": 1960,
+    "page_count": 324,
+    "description": "Seen through a child's eyes in a small Southern town, a lawyer defends a Black man falsely accused of a crime while his children learn about prejudice, courage and empathy.",
+    "tags": [
+      "classic",
+      "literary-fiction"
+    ]
+  },
+  {
+    "_id": "bk_023",
+    "title": "1984",
+    "authors": [
+      "George Orwell"
+    ],
+    "genres": [
+      "Dystopian",
+      "Classic"
+    ],
+    "published_year": 1949,
+    "page_count": 328,
+    "description": "In a state that watches everyone and rewrites history, a records clerk begins a forbidden diary and a secret romance, testing how far a mind can resist total control.",
+    "tags": [
+      "dystopian",
+      "classic"
+    ]
+  },
+  {
+    "_id": "bk_024",
+    "title": "Pride and Prejudice",
+    "authors": [
+      "Jane Austen"
+    ],
+    "genres": [
+      "Romance",
+      "Classic"
+    ],
+    "published_year": 1813,
+    "page_count": 279,
+    "description": "A sharp-witted young woman and a proud, wealthy gentleman misjudge each other amid matchmaking mothers, scandalous elopements and the social rules of Regency England.",
+    "tags": [
+      "romance",
+      "classic"
+    ]
+  },
+  {
+    "_id": "bk_025",
+    "title": "The Great Gatsby",
+    "authors": [
+      "F. Scott Fitzgerald"
+    ],
+    "genres": [
+      "Classic",
+      "Literary Fiction"
+    ],
+    "published_year": 1925,
+    "page_count": 180,
+    "description": "A mysterious millionaire throws lavish parties on Long Island hoping to win back a lost love. His story is narrated by a neighbor who sees the emptiness behind the glamour.",
+    "tags": [
+      "classic",
+      "literary-fiction"
+    ]
+  },
+  {
+    "_id": "bk_026",
+    "title": "Frankenstein",
+    "authors": [
+      "Mary Shelley"
+    ],
+    "genres": [
+      "Gothic",
+      "Science Fiction"
+    ],
+    "published_year": 1818,
+    "page_count": 280,
+    "description": "A young scientist creates a living being from dead matter and abandons it in horror. The lonely creature seeks companionship and revenge, forcing both of them to face the cost of ambition.",
+    "tags": [
+      "gothic",
+      "science-fiction"
+    ]
+  },
+  {
+    "_id": "bk_027",
+    "title": "Like Water for Chocolate",
+    "authors": [
+      "Laura Esquivel"
+    ],
+    "genres": [
+      "Magical Realism",
+      "Romance"
+    ],
+    "published_year": 1989,
+    "page_count": 246,
+    "description": "Forbidden to marry, a young woman pours her emotions into the family recipes she cooks, and whoever eats them feels her longing, anger or joy. Each chapter opens with a Mexican dish.",
+    "tags": [
+      "magical-realism",
+      "romance"
+    ]
+  },
+  {
+    "_id": "bk_028",
+    "title": "The Hunger Games",
+    "authors": [
+      "Suzanne Collins"
+    ],
+    "genres": [
+      "Dystopian",
+      "Young Adult"
+    ],
+    "published_year": 2008,
+    "page_count": 374,
+    "description": "In a nation that forces teenagers to fight to the death on live television, a girl volunteers in place of her sister and must survive the arena while the audience votes with sympathy.",
+    "tags": [
+      "dystopian",
+      "young-adult"
+    ]
+  },
+  {
+    "_id": "bk_029",
+    "title": "Fahrenheit 451",
+    "authors": [
+      "Ray Bradbury"
+    ],
+    "genres": [
+      "Dystopian",
+      "Science Fiction"
+    ],
+    "published_year": 1953,
+    "page_count": 249,
+    "description": "A fireman whose job is to burn books begins to question a society numbed by wall-sized screens and shallow entertainment, and starts to hide the very pages he is paid to destroy.",
+    "tags": [
+      "dystopian",
+      "science-fiction"
+    ]
+  },
+  {
+    "_id": "bk_030",
+    "title": "The Handmaid's Tale",
+    "authors": [
+      "Margaret Atwood"
+    ],
+    "genres": [
+      "Dystopian"
+    ],
+    "published_year": 1985,
+    "page_count": 311,
+    "description": "In a theocratic regime where fertile women are assigned to elite households, one handmaid narrates her daily survival, memories of the old world and a quiet search for resistance.",
+    "tags": [
+      "dystopian"
+    ]
+  },
+  {
+    "_id": "bk_031",
+    "title": "Normal People",
+    "authors": [
+      "Sally Rooney"
+    ],
+    "genres": [
+      "Romance",
+      "Literary Fiction"
+    ],
+    "published_year": 2018,
+    "page_count": 266,
+    "description": "Two Irish teenagers from different social classes drift together and apart over the years, struggling to say what they feel while their circumstances keep changing.",
+    "tags": [
+      "romance",
+      "literary-fiction"
+    ]
+  },
+  {
+    "_id": "bk_032",
+    "title": "The Seven Husbands of Evelyn Hugo",
+    "authors": [
+      "Taylor Jenkins Reid"
+    ],
+    "genres": [
+      "Historical Fiction",
+      "Romance"
+    ],
+    "published_year": 2017,
+    "page_count": 389,
+    "description": "A reclusive old Hollywood star finally tells a young journalist the story of her glamorous career and her seven marriages, revealing who she truly loved and why she chose this writer.",
+    "tags": [
+      "historical-fiction",
+      "romance"
+    ]
+  },
+  {
+    "_id": "bk_033",
+    "title": "It Ends with Us",
+    "authors": [
+      "Colleen Hoover"
+    ],
+    "genres": [
+      "Romance"
+    ],
+    "published_year": 2016,
+    "page_count": 376,
+    "description": "A florist falls for a charming neurosurgeon just as an old love returns, and she has to confront patterns from her childhood while deciding what she is willing to accept.",
+    "tags": [
+      "romance"
+    ]
+  },
+  {
+    "_id": "bk_034",
+    "title": "Sapiens",
+    "authors": [
+      "Yuval Noah Harari"
+    ],
+    "genres": [
+      "Non-Fiction",
+      "History"
+    ],
+    "published_year": 2011,
+    "page_count": 443,
+    "description": "A sweeping history of our species from hunter-gatherers to the present, arguing that shared stories about money, nations and religion are what let strangers cooperate at scale.",
+    "tags": [
+      "non-fiction",
+      "history"
+    ]
+  },
+  {
+    "_id": "bk_035",
+    "title": "Atomic Habits",
+    "authors": [
+      "James Clear"
+    ],
+    "genres": [
+      "Non-Fiction",
+      "Self-Help"
+    ],
+    "published_year": 2018,
+    "page_count": 320,
+    "description": "A practical guide to building good routines and dropping bad ones by making tiny changes, designing your environment and tying behavior to identity rather than goals.",
+    "tags": [
+      "non-fiction",
+      "self-help"
+    ]
+  },
+  {
+    "_id": "bk_036",
+    "title": "Educated",
+    "authors": [
+      "Tara Westover"
+    ],
+    "genres": [
+      "Memoir",
+      "Non-Fiction"
+    ],
+    "published_year": 2018,
+    "page_count": 334,
+    "description": "Raised by survivalist parents in the mountains and kept out of school, the author teaches herself enough to enter university, and pays a heavy price for the education.",
+    "tags": [
+      "memoir",
+      "non-fiction"
+    ]
+  },
+  {
+    "_id": "bk_037",
+    "title": "The Pragmatic Programmer",
+    "authors": [
+      "Andrew Hunt",
+      "David Thomas"
+    ],
+    "genres": [
+      "Technology",
+      "Non-Fiction"
+    ],
+    "published_year": 1999,
+    "page_count": 352,
+    "description": "Short, practical lessons on becoming a better software developer: take responsibility, avoid duplication, automate repetitive work, test relentlessly and keep learning.",
+    "tags": [
+      "technology",
+      "non-fiction"
+    ]
+  },
+  {
+    "_id": "bk_038",
+    "title": "Designing Data-Intensive Applications",
+    "authors": [
+      "Martin Kleppmann"
+    ],
+    "genres": [
+      "Technology",
+      "Non-Fiction"
+    ],
+    "published_year": 2017,
+    "page_count": 616,
+    "description": "An in-depth guide to the ideas behind modern data systems: storage engines, replication, partitioning, transactions, batch and stream processing, and the trade-offs of distributed databases.",
+    "tags": [
+      "technology",
+      "non-fiction"
+    ]
+  },
+  {
+    "_id": "bk_039",
+    "title": "Harry Potter and the Sorcerer's Stone",
+    "authors": [
+      "J.K. Rowling"
+    ],
+    "genres": [
+      "Fantasy",
+      "Young Adult"
+    ],
+    "published_year": 1997,
+    "page_count": 309,
+    "description": "An orphan living under a staircase learns on his eleventh birthday that he is a wizard, and begins school at a castle of magic where friendship and a hidden stone put him in danger.",
+    "tags": [
+      "fantasy",
+      "young-adult"
+    ]
+  },
+  {
+    "_id": "bk_040",
+    "title": "The Little Prince",
+    "authors": [
+      "Antoine de Saint-Exupery"
+    ],
+    "genres": [
+      "Classic",
+      "Fantasy"
+    ],
+    "published_year": 1943,
+    "page_count": 96,
+    "description": "A pilot stranded in the desert meets a small boy from another planet who tells of his travels among strange grown-ups, his vain rose and a fox that teaches him what matters.",
+    "tags": [
+      "classic",
+      "fantasy"
+    ]
+  }
+]
