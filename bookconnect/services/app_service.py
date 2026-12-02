@@ -179,8 +179,8 @@ class BookConnectService:
             self._sync(sync, "cassandra_history", self.cassandra.log_status_change, user_id, book_id, previous, status)
         # FR-12..FR-15: one exclusive shelf edge per (user, book); the old one is swapped.
         # Written on every call (idempotent), so repeating the action repairs a failed sync.
-        entry = entry or {}
-        at = entry.get("finished_at") if status == "read" else entry.get("started_at") or entry.get("added_at")
+        dates = entry or {}
+        at = dates.get("finished_at") if status == "read" else dates.get("started_at") or dates.get("added_at")
         self._sync(sync, "dgraph", self.dgraph.set_shelf, user_id, book_id, status, at)
         stats = self.mongo.refresh_user_stats(user_id)
         return {"entry": entry, "previous_status": previous, "stats": stats, "sync": sync}
