@@ -195,6 +195,10 @@ def load_all(embedder=None, progress=print):
 
     dgraph = build_dgraph_adapter(settings)
     if dgraph.enabled:
+        from ..schema.dgraph_schema import create_dgraph_schema
+
+        # Same as the other stores: start from an empty graph so the loader is repeatable.
+        create_dgraph_schema(connections.dgraph_client(), reset=True)
         for u in users:
             dgraph.upsert_user(u)
         for b in books:
@@ -202,11 +206,16 @@ def load_all(embedder=None, progress=print):
         for f in seed["follows"]:
             dgraph.follow(f["follower_id"], f["followee_id"])
         for r in reviews:
-            dgraph.set_like(r["user_id"], r["book_id"], r["rating"])
+            dgraph.set_like(r["user_id"], r["book_id"], r["rating"], r["created_at"])
         for d in lists:
-            if d["status"] == "read":
-                dgraph.mark_read(d["user_id"], d["book_id"])
-        progress("Dgraph: nodes and edges loaded")
+            at = d.get("finished_at") if d["status"] == "read" else d.get("started_at") or d["added_at"]
+            dgraph.set_shelf(d["user_id"], d["book_id"], d["status"], at)
+        c = dgraph.counts()
+        progress(
+            f"Dgraph: {c['users']} users, {c['books']} books, {c['genres']} genres, {c['follows']} follows, "
+            f"{c['likes']} likes, {c['has_read']} has_read, {c['currently_reading']} currently_reading, "
+            f"{c['wants_to_read']} wants_to_read"
+        )
     else:
         progress("Dgraph: skipped (DGRAPH_ENABLED=false); CSVs for Dgraph are in bookconnect/data/seed")
 
