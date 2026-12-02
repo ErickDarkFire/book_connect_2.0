@@ -262,13 +262,21 @@ def test_service_follow_updates_graph_counters_and_feed(graph, world):
     again = svc.follow(ana, beto)
     assert first["followed"] and not first["already_following"] and again["already_following"]
     assert svc.mongo.counter_calls == [(ana, beto, 1)]  # counted once
-    assert [e[1] for e in svc.cassandra.events] == ["FOLLOWED"]
+    assert [e[1] for e in svc.cassandra.events] == ["FOLLOWED", "FOLLOWED"]  # one event per call, as before
     assert svc.social_summary(beto)["followers_count"] == 1
 
     svc.add_to_list(beto, books["dune"], "currently_reading")  # fan-out to beto's followers
     assert (tuple([ana]), beto, "BOOK_ADDED") in svc.cassandra.fanned
     assert svc.what_is_reading(ana, beto)["allowed"] is True
     assert svc.what_is_reading(users["carla"], beto)["allowed"] is False
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("cassandra down")
+
+    svc.cassandra.log_event = broken  # Cassandra errors on follow reach the caller
+    with pytest.raises(RuntimeError):
+        svc.follow(users["carla"], beto)
+    del svc.cassandra.log_event
 
     svc.unfollow(ana, beto)
     assert svc.mongo.counter_calls[-1] == (ana, beto, -1)

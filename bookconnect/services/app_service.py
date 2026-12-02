@@ -265,10 +265,10 @@ class BookConnectService:
             counters = self._hook("mongo", "increment_follow_counters")
             if counters:
                 self._sync(sync, "mongodb_counters", counters, user_id, target_id, 1)
-            self._log_event(
-                sync, "cassandra", user, "FOLLOWED", None, None,
-                {"target": target_id, "target_username": target["username"]},
-            )
+        # Same as before the Dgraph integration: one FOLLOWED event per call, and a
+        # Cassandra error is raised to the caller.
+        self.cassandra.log_event(user_id, "FOLLOWED", None, None, {"target": target_id, "target_username": target["username"]})
+        sync["cassandra"] = "ok"
         return {"followed": True, "already_following": already, "sync": sync}
 
     def unfollow(self, user_id, target_id):
