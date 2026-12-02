@@ -60,6 +60,15 @@ def chroma_client():
     return chromadb.HttpClient(host=settings.chroma_host, port=settings.chroma_port)
 
 
+@lru_cache(maxsize=1)
+def dgraph_client():
+    import pydgraph
+
+    settings = get_settings()
+    stub = pydgraph.DgraphClientStub(f"{settings.dgraph_host}:{settings.dgraph_grpc_port}")
+    return pydgraph.DgraphClient(stub)
+
+
 def health_check():
     status = {}
     try:
@@ -78,5 +87,12 @@ def health_check():
     except Exception as exc:
         status["chromadb"] = f"error: {exc.__class__.__name__}"
     settings = get_settings()
-    status["dgraph"] = "enabled" if settings.dgraph_enabled else "disabled"
+    if not settings.dgraph_enabled:
+        status["dgraph"] = "disabled"
+    else:
+        try:
+            dgraph_client().check_version()
+            status["dgraph"] = "ok"
+        except Exception as exc:
+            status["dgraph"] = f"error: {exc.__class__.__name__}"
     return status
