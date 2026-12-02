@@ -39,9 +39,17 @@ services:
     ports:
       - "8080:8080"
       - "9080:9080"
-      - "8000:8000"
     volumes:
       - dgraph_data:/dgraph
+
+  # Ratel (Dgraph web UI). Open http://localhost:8002 and connect to http://localhost:8080
+  ratel:
+    image: dgraph/ratel:latest
+    container_name: bookconnect-ratel
+    ports:
+      - "8002:8000"
+    depends_on:
+      - dgraph
 
 volumes:
   mongo_data:
