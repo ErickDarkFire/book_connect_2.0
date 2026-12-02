@@ -1,0 +1,6 @@
+pymongo
+cassandra-driver
+pydgraph
+chromadb
+sentence-transformers
+streamlit
