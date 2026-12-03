@@ -35,6 +35,22 @@ TABLES = {
             PRIMARY KEY ((book_id, bucket), event_id)
         ) WITH CLUSTERING ORDER BY (event_id DESC)
     """,
+    # Home feed (fan-out on write): one copy of every event per follower of the actor.
+    # user_id is the reader who OWNS the feed; actor_id is who did the action.
+    "home_feed_by_user": """
+        CREATE TABLE IF NOT EXISTS home_feed_by_user (
+            user_id text,
+            bucket text,
+            event_id timeuuid,
+            actor_id text,
+            actor_username text,
+            event_type text,
+            book_id text,
+            book_title text,
+            details map<text, text>,
+            PRIMARY KEY ((user_id, bucket), event_id)
+        ) WITH CLUSTERING ORDER BY (event_id DESC)
+    """,
     "status_history_by_user_book": """
         CREATE TABLE IF NOT EXISTS status_history_by_user_book (
             user_id text,

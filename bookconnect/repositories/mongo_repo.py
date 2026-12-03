@@ -93,7 +93,7 @@ class MongoRepo:
             "bio": bio,
             "favorite_genres": list(dict.fromkeys(favorite_genres or [])),
             "preferences": {"language": language, "theme": theme},
-            "stats": {"books_read": 0, "reviews_count": 0},
+            "stats": {"books_read": 0, "reviews_count": 0, "followers_count": 0, "following_count": 0},
             "created_at": utcnow(),
         }
         return _insert(self.users, doc)
@@ -104,8 +104,10 @@ class MongoRepo:
     def get_user_by_username(self, username):
         return self.users.find_one({"username": username.strip().lower()})
 
-    def list_users(self, limit=50):
-        return list(self.users.find().sort("username", ASCENDING).limit(limit))
+    def list_users(self, limit=50, include_inactive=False):
+        # A missing "active" field means the account is active (users created before FR-05).
+        filt = {} if include_inactive else {"active": {"$ne": False}}
+        return list(self.users.find(filt).sort("username", ASCENDING).limit(limit))
 
     def update_user(self, user_id, display_name=None, bio=None, favorite_genres=None, language=None, theme=None):
         changes = {}
@@ -149,8 +151,56 @@ class MongoRepo:
             "books_read": self.reading_lists.count_documents({"user_id": user_id, "status": "read"}),
             "reviews_count": self.reviews.count_documents({"user_id": user_id}),
         }
-        self.users.update_one({"_id": user_id}, {"$set": {"stats": stats}})
+        # Set only these two fields: replacing the whole "stats" object would erase the
+        # follower/following counters kept by increment_follow_counters().
+        self.users.update_one(
+            {"_id": user_id},
+            {"$set": {"stats.books_read": stats["books_read"], "stats.reviews_count": stats["reviews_count"]}},
+        )
         return stats
+
+    def increment_follow_counters(self, follower_id, followee_id, delta):
+        """Integration hook (FR-41; Intermediate Revision FR-25/FR-26).
+
+        Dgraph owns the follows edges; MongoDB only keeps cheap counters on the profile:
+        stats.following_count on the follower and stats.followers_count on the followee.
+        Each update is one atomic pipeline update that treats a missing counter as 0 and
+        never goes below 0, so a repeated unfollow cannot produce negative counters.
+        """
+        delta = int(delta)
+        if delta == 0 or follower_id == followee_id:
+            return {"follower_updated": False, "followee_updated": False}
+
+        def bump(field):
+            path = f"stats.{field}"
+            return [{"$set": {path: {"$max": [0, {"$add": [{"$ifNull": [f"${path}", 0]}, delta]}]}}}]
+
+        try:
+            follower = self.users.update_one({"_id": follower_id}, bump("following_count"))
+            followee = self.users.update_one({"_id": followee_id}, bump("followers_count"))
+        except WriteError as exc:
+            if exc.code == 121:
+                raise ValidationFailed("Follow counter update rejected by schema validation") from exc
+            raise
+        return {"follower_updated": follower.matched_count == 1, "followee_updated": followee.matched_count == 1}
+
+    def deactivate_user(self, user_id):
+        """Integration hook (FR-41; Intermediate Revision FR-05).
+
+        Flags the account as inactive and returns the updated profile (None if the user
+        does not exist). The follows edges are removed in Dgraph by the service layer.
+        Calling it again keeps the original deactivated_at.
+        """
+        try:
+            return self.users.find_one_and_update(
+                {"_id": user_id},
+                [{"$set": {"active": False, "deactivated_at": {"$ifNull": ["$deactivated_at", "$$NOW"]}}}],
+                return_document=ReturnDocument.AFTER,
+            )
+        except WriteError as exc:
+            if exc.code == 121:
+                raise ValidationFailed("User deactivation rejected by schema validation") from exc
+            raise
 
     def add_book(self, title, authors, genres, description, published_year, page_count, cover_url=None, tags=None, book_id=None):
         doc = {

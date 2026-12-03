@@ -1,0 +1,637 @@
+diff --git a/README.md b/README.md
+--- a/README.md	2026-12-03 02:38:38.344645792 +0000
++++ b/README.md	2026-12-03 02:40:35.035272653 +0000
+@@ -13,7 +13,9 @@
+ 
+ ## Prerequisites
+ 
+-- Python 3.11 or 3.12 (the Cassandra driver does not support newer versions reliably)
++- Python 3.11 or 3.12 (the Cassandra driver does not support newer versions reliably). On Python 3.12 the standard
++  `asyncore` module no longer exists, so `requirements.txt` installs `pyasyncore` (only on 3.12 and later);
++  without it the Cassandra driver cannot connect.
+ - Docker and Docker Compose
+ - About 2 GB of free disk space (the embedding model and the images)
+ - Optional: an Anthropic API key for the question-answering feature (RAG). Without it the feature still retrieves and shows sources.
+@@ -115,9 +117,11 @@
+ - Rate or review: MongoDB reviews and rating summary, ChromaDB review passage and rating metadata, Dgraph likes edge with the rating as facet, Cassandra events.
+ - Follow / unfollow: Dgraph follows edge, MongoDB follower counters, Cassandra event.
+ - New or edited book: MongoDB, ChromaDB embedding and description passage, Dgraph Book and Genre nodes.
+-- Every activity event is copied to the home feed of the actor's followers (fan-out on write; follower ids come from Dgraph `~follows`).
++- Every activity event is copied to the home feed of the actor's followers (fan-out on write; follower ids come from Dgraph `~follows`). The copies are stored in the Cassandra table `home_feed_by_user` and read with `CassandraRepo.home_feed`.
++- Follower and following counters live in MongoDB (`users.stats.followers_count` / `following_count`, kept by `MongoRepo.increment_follow_counters`); Dgraph stays the store of record for the edges.
++- If you already had the databases created before these two tables/fields existed, run `python -m bookconnect.schema.create_all` once more (no `--reset`) to create `home_feed_by_user` and update the MongoDB validator, then `python -m bookconnect.data.load_all` to rebuild the counters and the feed.
+ 
+-Steps that depend on functions another module has not implemented yet are skipped; `BookConnectService.pending_integrations()` lists them.
++Steps that depend on functions another module has not implemented yet are skipped; `BookConnectService.pending_integrations()` lists them (it is empty when `increment_follow_counters`, `deactivate_user`, `fan_out_event` and `home_feed` are all implemented, as they are now).
+ 
+ ## Dgraph integration (Alejandro)
+ 
+@@ -141,7 +145,7 @@
+ | `similar_readers(user_id)` | FR-29 | D1: readers ranked by shared liked books |
+ | `graph_recommendations(user_id)` | FR-30 | D2: books liked by similar readers, excluding rated and shelf books |
+ | `connection_path(user_id, target_id)` | D3 | `shortest` path over `follows` |
+-| `deactivate_user(user_id)` | FR-05 | removes every follows edge of the user |
++| `deactivate_user(user_id)` | FR-05 | flags the account in MongoDB, removes every follows edge of the user and corrects the counters of the readers that were connected to it |
+ 
+ To enable it: `docker compose up -d dgraph ratel`, set `DGRAPH_ENABLED=true`, then run `python -m bookconnect.schema.create_all` and `python -m bookconnect.data.load_all`.
+ 
+diff --git a/bookconnect/data/load_all.py b/bookconnect/data/load_all.py
+--- a/bookconnect/data/load_all.py	2026-12-03 02:38:38.344301219 +0000
++++ b/bookconnect/data/load_all.py	2026-12-03 02:39:00.509815950 +0000
+@@ -16,6 +16,10 @@
+ 
+ 
+ def build_mongo_documents(seed, now):
++    followers_count, following_count = {}, {}
++    for f in seed["follows"]:
++        following_count[f["follower_id"]] = following_count.get(f["follower_id"], 0) + 1
++        followers_count[f["followee_id"]] = followers_count.get(f["followee_id"], 0) + 1
+     users = {}
+     for step, u in enumerate(seed["users"]):
+         users[u["_id"]] = {
+@@ -26,7 +30,12 @@
+             "bio": u["bio"],
+             "favorite_genres": u["favorite_genres"],
+             "preferences": u["preferences"],
+-            "stats": {"books_read": 0, "reviews_count": 0},
++            "stats": {
++                "books_read": 0,
++                "reviews_count": 0,
++                "followers_count": followers_count.get(u["_id"], 0),
++                "following_count": following_count.get(u["_id"], 0),
++            },
+             "created_at": _moment(now, u["created_days_ago"], step),
+         }
+     books = {}
+@@ -142,14 +151,28 @@
+     progress(f"MongoDB: {len(users)} users, {len(books)} books, {len(lists)} list entries, {len(reviews)} reviews")
+ 
+     cassandra = CassandraRepo(connections.cassandra_session(True), settings.activity_max_buckets)
+-    for table in ("activity_by_user", "activity_by_user_and_type", "activity_by_book", "status_history_by_user_book", "daily_event_counts"):
++    tables = (
++        "activity_by_user", "activity_by_user_and_type", "activity_by_book", "status_history_by_user_book",
++        "daily_event_counts", "home_feed_by_user",
++    )
++    for table in tables:
+         cassandra.session.execute(f"TRUNCATE {table}")
+     events, history = build_events(seed, lists, reviews, users, now)
+     for at, user_id, kind, book_id, title, details in events:
+         cassandra.log_event(user_id, kind, book_id, title, details, at=at)
+     for at, user_id, book_id, from_status, to_status in history:
+         cassandra.log_status_change(user_id, book_id, from_status, to_status, at=at)
+-    progress(f"Cassandra: {len(events)} events, {len(history)} status changes")
++    # Home feed: the same fan-out the service does on every action (FOLLOWED events are not
++    # copied, as in BookConnectService.follow). Follower ids come from the seed follows.
++    followers_of = {}
++    for f in seed["follows"]:
++        followers_of.setdefault(f["followee_id"], []).append(f["follower_id"])
++    usernames = {u["_id"]: u["username"] for u in users}
++    fanned = 0
++    for at, user_id, kind, book_id, title, details in events:
++        if kind != "FOLLOWED" and followers_of.get(user_id):
++            fanned += cassandra.fan_out_event(followers_of[user_id], user_id, usernames[user_id], kind, book_id, title, details, at=at)
++    progress(f"Cassandra: {len(events)} events, {len(history)} status changes, {fanned} home feed entries")
+ 
+     chroma = ChromaRepo(
+         connections.chroma_client(),
+diff --git a/bookconnect/repositories/cassandra_repo.py b/bookconnect/repositories/cassandra_repo.py
+--- a/bookconnect/repositories/cassandra_repo.py	2026-12-03 02:38:38.344399437 +0000
++++ b/bookconnect/repositories/cassandra_repo.py	2026-12-03 02:38:50.594743710 +0000
+@@ -2,6 +2,7 @@
+ from datetime import datetime, timedelta, timezone
+ from itertools import islice
+ 
++from cassandra.concurrent import execute_concurrent_with_args
+ from cassandra.query import BatchStatement, BatchType
+ from cassandra.util import datetime_from_uuid1, uuid_from_time
+ 
+@@ -29,6 +30,11 @@
+ INSERT_HISTORY = (
+     "INSERT INTO status_history_by_user_book (user_id, book_id, change_id, from_status, to_status) VALUES (?, ?, ?, ?, ?)"
+ )
++INSERT_HOME_FEED = (
++    "INSERT INTO home_feed_by_user "
++    "(user_id, bucket, event_id, actor_id, actor_username, event_type, book_id, book_title, details) "
++    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
++)
+ COUNTER_UPDATE = "UPDATE daily_event_counts SET total = total + 1 WHERE event_day = ? AND event_type = ?"
+ 
+ SELECT_BY_USER = (
+@@ -48,6 +54,10 @@
+     "SELECT book_id, bucket, event_id, user_id, event_type, book_title, details "
+     "FROM activity_by_book WHERE book_id = ? AND bucket = ? LIMIT ?"
+ )
++SELECT_HOME_FEED = (
++    "SELECT user_id, bucket, event_id, actor_id, actor_username, event_type, book_id, book_title, details "
++    "FROM home_feed_by_user WHERE user_id = ? AND bucket = ? LIMIT ?"
++)
+ SELECT_HISTORY = (
+     "SELECT user_id, book_id, change_id, from_status, to_status "
+     "FROM status_history_by_user_book WHERE user_id = ? AND book_id = ?"
+@@ -123,6 +133,17 @@
+         event["description"] = describe_event(event)
+         return event
+ 
++    def _decorate_feed(self, row):
++        """Home feed rows are keyed by the feed owner, but the clients render the event
++        like any other timeline: user_id = who did it, plus the usual time and description."""
++        event = dict(row)
++        event["owner_id"] = event["user_id"]
++        event["user_id"] = event["actor_id"]
++        event["username"] = event["actor_username"]
++        event["event_time"] = datetime_from_uuid1(event["event_id"]).replace(tzinfo=timezone.utc)
++        event["description"] = describe_event(event)
++        return event
++
+     def log_event(self, user_id, event_type, book_id=None, book_title=None, details=None, at=None):
+         if event_type not in EVENT_TYPES:
+             raise ValueError(f"Unknown event type: {event_type}")
+@@ -139,6 +160,50 @@
+         self.session.execute(self._prep(COUNTER_UPDATE), (at.astimezone(timezone.utc).strftime("%Y-%m-%d"), event_type))
+         return event_id
+ 
++    def fan_out_event(
++        self, follower_ids, actor_id, actor_username, event_type, book_id=None, book_title=None, details=None, at=None
++    ):
++        """Integration hook (FR-29, fan-out on write): copy one event into the home feed
++        of every follower of the actor. Returns the number of feeds written.
++
++        The copies live in different partitions (one per follower), so they are written
++        as concurrent single inserts and not as a batch: a multi-partition batch makes the
++        coordinator a bottleneck. All copies share the same timeuuid. Raises RuntimeError if
++        any copy fails, so the service reports it; repeating the call is idempotent.
++        """
++        if event_type not in EVENT_TYPES:
++            raise ValueError(f"Unknown event type: {event_type}")
++        recipients = list(dict.fromkeys(f for f in follower_ids if f and f != actor_id))
++        if not recipients:
++            return 0
++        at = at or datetime.now(timezone.utc)
++        event_id = uuid_from_time(at)
++        bucket = bucket_for(at)
++        details = {str(k): str(v) for k, v in (details or {}).items()}
++        statement = self._prep(INSERT_HOME_FEED)
++        params = [
++            (follower, bucket, event_id, actor_id, actor_username, event_type, book_id, book_title, details)
++            for follower in recipients
++        ]
++        results = execute_concurrent_with_args(self.session, statement, params, concurrency=50, raise_on_first_error=False)
++        failed = [outcome for ok, outcome in results if not ok]
++        if failed:
++            raise RuntimeError(f"Home feed fan-out failed for {len(failed)} of {len(recipients)} followers: {failed[0]}")
++        return len(recipients)
++
++    def home_feed(self, user_id, limit=20, now=None):
++        """Integration hook (FR-29): the precomputed feed of the readers this user follows,
++        newest first. Reads one monthly partition at a time and stops when it has enough."""
++        now = now or datetime.now(timezone.utc)
++        statement = self._prep(SELECT_HOME_FEED)
++        rows = []
++        for bucket in recent_buckets(now, self.max_buckets):
++            remaining = limit - len(rows)
++            if remaining <= 0:
++                break
++            rows.extend(self.session.execute(statement, (user_id, bucket, remaining)))
++        return [self._decorate_feed(r) for r in rows]
++
+     def log_status_change(self, user_id, book_id, from_status, to_status, at=None):
+         at = at or datetime.now(timezone.utc)
+         self.session.execute(
+diff --git a/bookconnect/repositories/mongo_repo.py b/bookconnect/repositories/mongo_repo.py
+--- a/bookconnect/repositories/mongo_repo.py	2026-12-03 02:38:38.344418398 +0000
++++ b/bookconnect/repositories/mongo_repo.py	2026-12-03 02:38:38.361455121 +0000
+@@ -93,7 +93,7 @@
+             "bio": bio,
+             "favorite_genres": list(dict.fromkeys(favorite_genres or [])),
+             "preferences": {"language": language, "theme": theme},
+-            "stats": {"books_read": 0, "reviews_count": 0},
++            "stats": {"books_read": 0, "reviews_count": 0, "followers_count": 0, "following_count": 0},
+             "created_at": utcnow(),
+         }
+         return _insert(self.users, doc)
+@@ -104,8 +104,10 @@
+     def get_user_by_username(self, username):
+         return self.users.find_one({"username": username.strip().lower()})
+ 
+-    def list_users(self, limit=50):
+-        return list(self.users.find().sort("username", ASCENDING).limit(limit))
++    def list_users(self, limit=50, include_inactive=False):
++        # A missing "active" field means the account is active (users created before FR-05).
++        filt = {} if include_inactive else {"active": {"$ne": False}}
++        return list(self.users.find(filt).sort("username", ASCENDING).limit(limit))
+ 
+     def update_user(self, user_id, display_name=None, bio=None, favorite_genres=None, language=None, theme=None):
+         changes = {}
+@@ -149,9 +151,57 @@
+             "books_read": self.reading_lists.count_documents({"user_id": user_id, "status": "read"}),
+             "reviews_count": self.reviews.count_documents({"user_id": user_id}),
+         }
+-        self.users.update_one({"_id": user_id}, {"$set": {"stats": stats}})
++        # Set only these two fields: replacing the whole "stats" object would erase the
++        # follower/following counters kept by increment_follow_counters().
++        self.users.update_one(
++            {"_id": user_id},
++            {"$set": {"stats.books_read": stats["books_read"], "stats.reviews_count": stats["reviews_count"]}},
++        )
+         return stats
+ 
++    def increment_follow_counters(self, follower_id, followee_id, delta):
++        """Integration hook (FR-41; Intermediate Revision FR-25/FR-26).
++
++        Dgraph owns the follows edges; MongoDB only keeps cheap counters on the profile:
++        stats.following_count on the follower and stats.followers_count on the followee.
++        Each update is one atomic pipeline update that treats a missing counter as 0 and
++        never goes below 0, so a repeated unfollow cannot produce negative counters.
++        """
++        delta = int(delta)
++        if delta == 0 or follower_id == followee_id:
++            return {"follower_updated": False, "followee_updated": False}
++
++        def bump(field):
++            path = f"stats.{field}"
++            return [{"$set": {path: {"$max": [0, {"$add": [{"$ifNull": [f"${path}", 0]}, delta]}]}}}]
++
++        try:
++            follower = self.users.update_one({"_id": follower_id}, bump("following_count"))
++            followee = self.users.update_one({"_id": followee_id}, bump("followers_count"))
++        except WriteError as exc:
++            if exc.code == 121:
++                raise ValidationFailed("Follow counter update rejected by schema validation") from exc
++            raise
++        return {"follower_updated": follower.matched_count == 1, "followee_updated": followee.matched_count == 1}
++
++    def deactivate_user(self, user_id):
++        """Integration hook (FR-41; Intermediate Revision FR-05).
++
++        Flags the account as inactive and returns the updated profile (None if the user
++        does not exist). The follows edges are removed in Dgraph by the service layer.
++        Calling it again keeps the original deactivated_at.
++        """
++        try:
++            return self.users.find_one_and_update(
++                {"_id": user_id},
++                [{"$set": {"active": False, "deactivated_at": {"$ifNull": ["$deactivated_at", "$$NOW"]}}}],
++                return_document=ReturnDocument.AFTER,
++            )
++        except WriteError as exc:
++            if exc.code == 121:
++                raise ValidationFailed("User deactivation rejected by schema validation") from exc
++            raise
++
+     def add_book(self, title, authors, genres, description, published_year, page_count, cover_url=None, tags=None, book_id=None):
+         doc = {
+             "_id": book_id or new_id("bk"),
+diff --git a/bookconnect/schema/cassandra_schema.py b/bookconnect/schema/cassandra_schema.py
+--- a/bookconnect/schema/cassandra_schema.py	2026-12-03 02:38:38.344447481 +0000
++++ b/bookconnect/schema/cassandra_schema.py	2026-12-03 02:38:50.594062903 +0000
+@@ -35,6 +35,22 @@
+             PRIMARY KEY ((book_id, bucket), event_id)
+         ) WITH CLUSTERING ORDER BY (event_id DESC)
+     """,
++    # Home feed (fan-out on write): one copy of every event per follower of the actor.
++    # user_id is the reader who OWNS the feed; actor_id is who did the action.
++    "home_feed_by_user": """
++        CREATE TABLE IF NOT EXISTS home_feed_by_user (
++            user_id text,
++            bucket text,
++            event_id timeuuid,
++            actor_id text,
++            actor_username text,
++            event_type text,
++            book_id text,
++            book_title text,
++            details map<text, text>,
++            PRIMARY KEY ((user_id, bucket), event_id)
++        ) WITH CLUSTERING ORDER BY (event_id DESC)
++    """,
+     "status_history_by_user_book": """
+         CREATE TABLE IF NOT EXISTS status_history_by_user_book (
+             user_id text,
+diff --git a/bookconnect/schema/mongo_schema.py b/bookconnect/schema/mongo_schema.py
+--- a/bookconnect/schema/mongo_schema.py	2026-12-03 02:38:38.344470908 +0000
++++ b/bookconnect/schema/mongo_schema.py	2026-12-03 02:38:38.361265402 +0000
+@@ -30,8 +30,12 @@
+                 "properties": {
+                     "books_read": {"bsonType": ["int", "long"], "minimum": 0},
+                     "reviews_count": {"bsonType": ["int", "long"], "minimum": 0},
++                    "followers_count": {"bsonType": ["int", "long"], "minimum": 0},
++                    "following_count": {"bsonType": ["int", "long"], "minimum": 0},
+                 },
+             },
++            "active": {"bsonType": "bool"},
++            "deactivated_at": {"bsonType": "date"},
+             "created_at": {"bsonType": "date"},
+         },
+     }
+diff --git a/bookconnect/services/app_service.py b/bookconnect/services/app_service.py
+--- a/bookconnect/services/app_service.py	2026-12-03 02:38:38.344527778 +0000
++++ b/bookconnect/services/app_service.py	2026-12-03 02:39:00.509394333 +0000
+@@ -111,7 +111,21 @@
+             return {"deactivated": False, "reason": "MongoRepo.deactivate_user is not implemented yet"}
+         deactivate(user_id)
+         sync = {}
++        # Remember who is connected before the edges disappear, so that the follower/following
++        # counters of those readers can be corrected afterwards (one -1 per removed edge).
++        followers, following = [], []
++        if self.dgraph.enabled:
++            try:
++                followers, following = self.dgraph.followers(user_id), self.dgraph.following(user_id)
++            except Exception as exc:
++                sync["dgraph_edges"] = f"error: {exc.__class__.__name__}: {exc}"
+         self._sync(sync, "dgraph", self.dgraph.remove_follows, user_id)
++        counters = self._hook("mongo", "increment_follow_counters")
++        if counters and sync.get("dgraph") == "ok" and (followers or following):
++            for follower_id in followers:
++                self._sync(sync, f"mongodb_counters:{follower_id}", counters, follower_id, user_id, -1)
++            for followee_id in following:
++                self._sync(sync, f"mongodb_counters:{followee_id}", counters, user_id, followee_id, -1)
+         return {"deactivated": True, "sync": sync}
+ 
+     def delete_user(self, user_id):
+diff --git a/requirements.txt b/requirements.txt
+--- a/requirements.txt	2026-12-03 02:38:38.344654877 +0000
++++ b/requirements.txt	2026-12-03 02:38:38.360782570 +0000
+@@ -1,5 +1,6 @@
+ pymongo>=4.6
+ cassandra-driver>=3.29
++pyasyncore; python_version >= "3.12"
+ chromadb>=1.0
+ sentence-transformers>=3.0
+ numpy>=1.26
+diff --git a/tests/test_acceptance.py b/tests/test_acceptance.py
+--- a/tests/test_acceptance.py	2026-12-03 02:38:38.344704474 +0000
++++ b/tests/test_acceptance.py	2026-12-03 02:40:05.980326919 +0000
+@@ -443,6 +443,56 @@
+     assert svc.mongo.get_user(user["_id"]) is not None
+ 
+ 
++# Integration hooks. They back FR-29 (home feed) and the MongoDB side of FR-41 (follower counters,
++# account deactivation); the Dgraph side of FR-41 is tested in tests/test_dgraph.py, so the
++# MongoDB tests are not tagged and do not change the status of that requirement.
++
++
++@pytest.mark.req("FR-29")
++def test_home_feed_fan_out(svc):
++    actor, a, b, stranger = ids(), ids(), ids(), ids()
++    now = datetime.now(timezone.utc)
++    svc.cassandra.fan_out_event([a, b, actor], actor, "actor_x", "BOOK_ADDED", "bk_x", "T1", {"status": "read"}, at=now - timedelta(days=75))
++    svc.cassandra.fan_out_event([a, b], actor, "actor_x", "RATING_SUBMITTED", "bk_x", "T1", {"rating": 5}, at=now - timedelta(minutes=2))
++    svc.cassandra.fan_out_event([a], actor, "actor_x", "REVIEW_POSTED", "bk_x", "T1", {"rating": 5}, at=now - timedelta(minutes=1))
++    feed_a = svc.cassandra.home_feed(a, 20)
++    assert [e["event_type"] for e in feed_a] == ["REVIEW_POSTED", "RATING_SUBMITTED", "BOOK_ADDED"]  # two months
++    assert all(e["user_id"] == actor and e["username"] == "actor_x" for e in feed_a)
++    assert len(svc.cassandra.home_feed(b, 20)) == 2
++    assert [e["event_type"] for e in svc.cassandra.home_feed(a, 2)] == ["REVIEW_POSTED", "RATING_SUBMITTED"]
++    assert svc.cassandra.home_feed(actor, 20) == []
++    assert svc.cassandra.home_feed(stranger, 20) == []
++
++
++def test_no_integration_hook_is_pending(svc):
++    assert svc.pending_integrations() == []
++
++
++def test_follow_counters_survive_stats_refresh(svc, make_user):
++    a, b = make_user(), make_user()
++    svc.mongo.increment_follow_counters(a["_id"], b["_id"], 1)
++    assert svc.mongo.get_user(a["_id"])["stats"]["following_count"] == 1
++    assert svc.mongo.get_user(b["_id"])["stats"]["followers_count"] == 1
++    svc.mongo.refresh_user_stats(a["_id"])  # runs on every shelf and review action
++    assert svc.mongo.get_user(a["_id"])["stats"]["following_count"] == 1
++    svc.mongo.increment_follow_counters(a["_id"], b["_id"], -1)
++    svc.mongo.increment_follow_counters(a["_id"], b["_id"], -1)  # a repeated unfollow cannot go below zero
++    assert svc.mongo.get_user(a["_id"])["stats"]["following_count"] == 0
++    assert svc.mongo.get_user(b["_id"])["stats"]["followers_count"] == 0
++
++
++def test_deactivate_user_flags_account(svc, make_user):
++    user = make_user()
++    outcome = svc.deactivate_user(user["_id"])
++    assert outcome["deactivated"] is True and outcome["sync"]["dgraph"] == "ok"
++    stored = svc.mongo.get_user(user["_id"])
++    assert stored["active"] is False and stored["deactivated_at"]
++    svc.deactivate_user(user["_id"])
++    assert svc.mongo.get_user(user["_id"])["deactivated_at"] == stored["deactivated_at"]
++    assert user["_id"] not in {u["_id"] for u in svc.mongo.list_users(1000)}
++    assert user["_id"] in {u["_id"] for u in svc.mongo.list_users(1000, include_inactive=True)}
++
++
+ @pytest.mark.req("FR-51")
+ def test_zz_seed_loader():
+     from bookconnect import connections
+diff --git a/tests/test_unit.py b/tests/test_unit.py
+--- a/tests/test_unit.py	2026-12-03 02:38:38.344722405 +0000
++++ b/tests/test_unit.py	2026-12-03 02:40:05.979781321 +0000
+@@ -1,9 +1,13 @@
+-from datetime import datetime, timezone
++from datetime import datetime, timedelta, timezone
++from types import SimpleNamespace
++from uuid import uuid4
++
++import pytest
+ 
+ from bookconnect.data.generate_seed import build_seed
+ from bookconnect.repositories import cassandra_repo as cr
+ from bookconnect.repositories.chroma_repo import book_metadata, build_where, slug
+-from bookconnect.repositories.mongo_repo import summarize_explain
++from bookconnect.repositories.mongo_repo import MongoRepo, summarize_explain
+ from bookconnect.services import rag
+ 
+ 
+@@ -90,3 +94,197 @@
+     }
+     summary = summarize_explain(explain)
+     assert summary["stages"] == ["FETCH", "IXSCAN"] and summary["docs_examined"] == 3
++
++
++# ------------------------------------------------- integration hooks (fakes, no databases)
++
++
++class FakeFeedSession:
++    """Just enough of a Cassandra session for the home feed: rows by (owner, bucket)."""
++
++    def __init__(self):
++        self.rows = {}
++
++    def prepare(self, cql):
++        return cql
++
++    def execute(self, statement, params):
++        user_id, bucket, limit = params
++        rows = sorted(self.rows.get((user_id, bucket), []), key=lambda r: r["event_id"].time, reverse=True)
++        return rows[:limit]
++
++
++@pytest.fixture
++def feed_repo(monkeypatch):
++    session = FakeFeedSession()
++    state = {"fail_for": set()}
++
++    def fake_concurrent(sess, statement, params, concurrency=50, raise_on_first_error=True):
++        results = []
++        for follower, bucket, event_id, actor_id, actor_username, event_type, book_id, book_title, details in params:
++            if follower in state["fail_for"]:
++                results.append((False, RuntimeError("write timeout")))
++                continue
++            row = {
++                "user_id": follower, "bucket": bucket, "event_id": event_id, "actor_id": actor_id,
++                "actor_username": actor_username, "event_type": event_type, "book_id": book_id,
++                "book_title": book_title, "details": details,
++            }
++            sess.rows.setdefault((follower, bucket), []).append(row)
++            results.append((True, None))
++        return results
++
++    monkeypatch.setattr(cr, "execute_concurrent_with_args", fake_concurrent)
++    repo = cr.CassandraRepo(session, max_buckets=12)
++    repo.state = state
++    return repo
++
++
++def test_fan_out_writes_one_copy_per_follower_and_skips_the_actor(feed_repo):
++    at = datetime(2026, 11, 24, 18, 0, tzinfo=timezone.utc)
++    written = feed_repo.fan_out_event(
++        ["usr_a", "usr_b", "usr_a", "usr_actor", ""], "usr_actor", "actor_x", "RATING_SUBMITTED",
++        "bk_1", "Dune", {"rating": 5}, at=at,
++    )
++    assert written == 2
++    feed_a = feed_repo.home_feed("usr_a", 20, now=at)
++    feed_b = feed_repo.home_feed("usr_b", 20, now=at)
++    assert len(feed_a) == len(feed_b) == 1
++    assert feed_a[0]["event_id"] == feed_b[0]["event_id"]  # same timeuuid in every copy
++    assert feed_repo.home_feed("usr_actor", 20, now=at) == []
++    assert feed_repo.fan_out_event([], "usr_actor", "actor_x", "BOOK_ADDED", at=at) == 0
++
++
++def test_home_feed_is_newest_first_across_months_and_shows_the_actor(feed_repo):
++    now = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)
++    feed_repo.fan_out_event(["usr_a"], "usr_x", "xena", "BOOK_ADDED", "bk_1", "Dune", {"status": "read"}, at=now - timedelta(days=75))
++    feed_repo.fan_out_event(["usr_a"], "usr_y", "yara", "RATING_SUBMITTED", "bk_1", "Dune", {"rating": 4}, at=now - timedelta(days=40))
++    feed_repo.fan_out_event(["usr_a"], "usr_x", "xena", "REVIEW_POSTED", "bk_1", "Dune", {"rating": 5}, at=now - timedelta(days=1))
++    feed = feed_repo.home_feed("usr_a", 20, now=now)
++    assert [e["event_type"] for e in feed] == ["REVIEW_POSTED", "RATING_SUBMITTED", "BOOK_ADDED"]
++    assert [e["user_id"] for e in feed] == ["usr_x", "usr_y", "usr_x"]  # clients show who did it
++    assert feed[0]["username"] == "xena" and feed[0]["owner_id"] == "usr_a"
++    assert feed[1]["description"] == 'rated "Dune" 4/5'
++    assert [e["event_type"] for e in feed_repo.home_feed("usr_a", 2, now=now)] == ["REVIEW_POSTED", "RATING_SUBMITTED"]
++
++
++def test_fan_out_reports_failures_and_rejects_unknown_types(feed_repo):
++    at = datetime(2026, 11, 24, tzinfo=timezone.utc)
++    feed_repo.state["fail_for"].add("usr_b")
++    with pytest.raises(RuntimeError, match="1 of 2"):
++        feed_repo.fan_out_event(["usr_a", "usr_b"], "usr_x", "xena", "BOOK_ADDED", at=at)
++    assert len(feed_repo.home_feed("usr_a", 5, now=at)) == 1  # the healthy copy was still written
++    with pytest.raises(ValueError):
++        feed_repo.fan_out_event(["usr_a"], "usr_x", "xena", "NOT_AN_EVENT", at=at)
++
++
++class RecordingUsers:
++    def __init__(self, existing=("usr_a", "usr_b")):
++        self.existing = set(existing)
++        self.updates = []
++
++    def update_one(self, filt, update, **kwargs):
++        self.updates.append((filt, update))
++        return SimpleNamespace(matched_count=1 if filt["_id"] in self.existing else 0)
++
++    def find_one_and_update(self, filt, update, **kwargs):
++        self.updates.append((filt, update))
++        return {"_id": filt["_id"], "active": False} if filt["_id"] in self.existing else None
++
++    def count_documents(self, filt):
++        return 3
++
++
++def mongo_with(users):
++    other = RecordingUsers()
++    return MongoRepo(SimpleNamespace(users=users, books=other, reading_lists=other, reviews=other))
++
++
++def test_follow_counters_update_both_profiles_atomically_and_never_go_negative():
++    users = RecordingUsers()
++    repo = mongo_with(users)
++    outcome = repo.increment_follow_counters("usr_a", "usr_b", 1)
++    assert outcome == {"follower_updated": True, "followee_updated": True}
++    (f1, u1), (f2, u2) = users.updates
++    assert f1 == {"_id": "usr_a"} and "stats.following_count" in u1[0]["$set"]
++    assert f2 == {"_id": "usr_b"} and "stats.followers_count" in u2[0]["$set"]
++    expression = u1[0]["$set"]["stats.following_count"]
++    assert expression == {"$max": [0, {"$add": [{"$ifNull": ["$stats.following_count", 0]}, 1]}]}
++    assert repo.increment_follow_counters("usr_a", "usr_missing", -1)["followee_updated"] is False
++    users.updates.clear()
++    assert repo.increment_follow_counters("usr_a", "usr_a", 1)["follower_updated"] is False  # nobody follows themselves
++    assert repo.increment_follow_counters("usr_a", "usr_b", 0)["follower_updated"] is False
++    assert users.updates == []
++
++
++def test_refresh_user_stats_keeps_the_follow_counters():
++    users = RecordingUsers()
++    repo = mongo_with(users)
++    assert repo.refresh_user_stats("usr_a") == {"books_read": 3, "reviews_count": 3}
++    (_, update), = users.updates
++    assert update == {"$set": {"stats.books_read": 3, "stats.reviews_count": 3}}  # not a whole "stats" object
++
++
++def test_deactivate_user_flags_the_account_and_keeps_the_first_date():
++    users = RecordingUsers()
++    repo = mongo_with(users)
++    assert repo.deactivate_user("usr_a")["active"] is False
++    assert repo.deactivate_user("usr_missing") is None
++    (_, pipeline), _ = users.updates
++    assert pipeline[0]["$set"]["active"] is False
++    assert pipeline[0]["$set"]["deactivated_at"] == {"$ifNull": ["$deactivated_at", "$$NOW"]}
++
++
++class GraphForDeactivation:
++    enabled = True
++
++    def __init__(self, fail=False):
++        self.fail, self.removed = fail, []
++
++    def followers(self, user_id):
++        return ["usr_f1", "usr_f2"]
++
++    def following(self, user_id):
++        return ["usr_t1"]
++
++    def remove_follows(self, user_id):
++        if self.fail:
++            raise RuntimeError("dgraph down")
++        self.removed.append(user_id)
++
++
++class MongoForDeactivation:
++    def __init__(self):
++        self.deactivated, self.counter_calls = [], []
++
++    def get_user(self, user_id):
++        return {"_id": user_id, "username": "x"}
++
++    def deactivate_user(self, user_id):
++        self.deactivated.append(user_id)
++
++    def increment_follow_counters(self, follower_id, followee_id, delta):
++        self.counter_calls.append((follower_id, followee_id, delta))
++
++
++def service_for_deactivation(graph):
++    from bookconnect.services.app_service import BookConnectService
++
++    mongo = MongoForDeactivation()
++    return BookConnectService(mongo, object(), object(), dgraph=graph, llm=object()), mongo
++
++
++def test_service_deactivate_user_removes_edges_and_corrects_counters():
++    graph = GraphForDeactivation()
++    svc, mongo = service_for_deactivation(graph)
++    result = svc.deactivate_user("usr_x")
++    assert result["deactivated"] is True and result["sync"]["dgraph"] == "ok"
++    assert mongo.deactivated == ["usr_x"] and graph.removed == ["usr_x"]
++    assert sorted(mongo.counter_calls) == [("usr_f1", "usr_x", -1), ("usr_f2", "usr_x", -1), ("usr_x", "usr_t1", -1)]
++
++
++def test_service_deactivate_user_leaves_counters_alone_if_dgraph_fails():
++    graph = GraphForDeactivation(fail=True)
++    svc, mongo = service_for_deactivation(graph)
++    result = svc.deactivate_user("usr_x")
++    assert result["sync"]["dgraph"].startswith("error") and mongo.counter_calls == []

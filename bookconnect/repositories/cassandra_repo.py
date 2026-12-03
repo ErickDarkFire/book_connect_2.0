@@ -2,6 +2,7 @@ import heapq
 from datetime import datetime, timedelta, timezone
 from itertools import islice
 
+from cassandra.concurrent import execute_concurrent_with_args
 from cassandra.query import BatchStatement, BatchType
 from cassandra.util import datetime_from_uuid1, uuid_from_time
 
@@ -29,6 +30,11 @@ INSERT_BY_BOOK = (
 INSERT_HISTORY = (
     "INSERT INTO status_history_by_user_book (user_id, book_id, change_id, from_status, to_status) VALUES (?, ?, ?, ?, ?)"
 )
+INSERT_HOME_FEED = (
+    "INSERT INTO home_feed_by_user "
+    "(user_id, bucket, event_id, actor_id, actor_username, event_type, book_id, book_title, details) "
+    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+)
 COUNTER_UPDATE = "UPDATE daily_event_counts SET total = total + 1 WHERE event_day = ? AND event_type = ?"
 
 SELECT_BY_USER = (
@@ -47,6 +53,10 @@ SELECT_BY_USER_TYPE = (
 SELECT_BY_BOOK = (
     "SELECT book_id, bucket, event_id, user_id, event_type, book_title, details "
     "FROM activity_by_book WHERE book_id = ? AND bucket = ? LIMIT ?"
+)
+SELECT_HOME_FEED = (
+    "SELECT user_id, bucket, event_id, actor_id, actor_username, event_type, book_id, book_title, details "
+    "FROM home_feed_by_user WHERE user_id = ? AND bucket = ? LIMIT ?"
 )
 SELECT_HISTORY = (
     "SELECT user_id, book_id, change_id, from_status, to_status "
@@ -123,6 +133,17 @@ class CassandraRepo:
         event["description"] = describe_event(event)
         return event
 
+    def _decorate_feed(self, row):
+        """Home feed rows are keyed by the feed owner, but the clients render the event
+        like any other timeline: user_id = who did it, plus the usual time and description."""
+        event = dict(row)
+        event["owner_id"] = event["user_id"]
+        event["user_id"] = event["actor_id"]
+        event["username"] = event["actor_username"]
+        event["event_time"] = datetime_from_uuid1(event["event_id"]).replace(tzinfo=timezone.utc)
+        event["description"] = describe_event(event)
+        return event
+
     def log_event(self, user_id, event_type, book_id=None, book_title=None, details=None, at=None):
         if event_type not in EVENT_TYPES:
             raise ValueError(f"Unknown event type: {event_type}")
@@ -138,6 +159,50 @@ class CassandraRepo:
         self.session.execute(batch)
         self.session.execute(self._prep(COUNTER_UPDATE), (at.astimezone(timezone.utc).strftime("%Y-%m-%d"), event_type))
         return event_id
+
+    def fan_out_event(
+        self, follower_ids, actor_id, actor_username, event_type, book_id=None, book_title=None, details=None, at=None
+    ):
+        """Integration hook (FR-29, fan-out on write): copy one event into the home feed
+        of every follower of the actor. Returns the number of feeds written.
+
+        The copies live in different partitions (one per follower), so they are written
+        as concurrent single inserts and not as a batch: a multi-partition batch makes the
+        coordinator a bottleneck. All copies share the same timeuuid. Raises RuntimeError if
+        any copy fails, so the service reports it; repeating the call is idempotent.
+        """
+        if event_type not in EVENT_TYPES:
+            raise ValueError(f"Unknown event type: {event_type}")
+        recipients = list(dict.fromkeys(f for f in follower_ids if f and f != actor_id))
+        if not recipients:
+            return 0
+        at = at or datetime.now(timezone.utc)
+        event_id = uuid_from_time(at)
+        bucket = bucket_for(at)
+        details = {str(k): str(v) for k, v in (details or {}).items()}
+        statement = self._prep(INSERT_HOME_FEED)
+        params = [
+            (follower, bucket, event_id, actor_id, actor_username, event_type, book_id, book_title, details)
+            for follower in recipients
+        ]
+        results = execute_concurrent_with_args(self.session, statement, params, concurrency=50, raise_on_first_error=False)
+        failed = [outcome for ok, outcome in results if not ok]
+        if failed:
+            raise RuntimeError(f"Home feed fan-out failed for {len(failed)} of {len(recipients)} followers: {failed[0]}")
+        return len(recipients)
+
+    def home_feed(self, user_id, limit=20, now=None):
+        """Integration hook (FR-29): the precomputed feed of the readers this user follows,
+        newest first. Reads one monthly partition at a time and stops when it has enough."""
+        now = now or datetime.now(timezone.utc)
+        statement = self._prep(SELECT_HOME_FEED)
+        rows = []
+        for bucket in recent_buckets(now, self.max_buckets):
+            remaining = limit - len(rows)
+            if remaining <= 0:
+                break
+            rows.extend(self.session.execute(statement, (user_id, bucket, remaining)))
+        return [self._decorate_feed(r) for r in rows]
 
     def log_status_change(self, user_id, book_id, from_status, to_status, at=None):
         at = at or datetime.now(timezone.utc)
