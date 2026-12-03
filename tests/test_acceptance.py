@@ -443,6 +443,56 @@ def test_schema_scripts_are_idempotent(svc, make_user):
     assert svc.mongo.get_user(user["_id"]) is not None
 
 
+# Integration hooks. They back FR-29 (home feed) and the MongoDB side of FR-41 (follower counters,
+# account deactivation); the Dgraph side of FR-41 is tested in tests/test_dgraph.py, so the
+# MongoDB tests are not tagged and do not change the status of that requirement.
+
+
+@pytest.mark.req("FR-29")
+def test_home_feed_fan_out(svc):
+    actor, a, b, stranger = ids(), ids(), ids(), ids()
+    now = datetime.now(timezone.utc)
+    svc.cassandra.fan_out_event([a, b, actor], actor, "actor_x", "BOOK_ADDED", "bk_x", "T1", {"status": "read"}, at=now - timedelta(days=75))
+    svc.cassandra.fan_out_event([a, b], actor, "actor_x", "RATING_SUBMITTED", "bk_x", "T1", {"rating": 5}, at=now - timedelta(minutes=2))
+    svc.cassandra.fan_out_event([a], actor, "actor_x", "REVIEW_POSTED", "bk_x", "T1", {"rating": 5}, at=now - timedelta(minutes=1))
+    feed_a = svc.cassandra.home_feed(a, 20)
+    assert [e["event_type"] for e in feed_a] == ["REVIEW_POSTED", "RATING_SUBMITTED", "BOOK_ADDED"]  # two months
+    assert all(e["user_id"] == actor and e["username"] == "actor_x" for e in feed_a)
+    assert len(svc.cassandra.home_feed(b, 20)) == 2
+    assert [e["event_type"] for e in svc.cassandra.home_feed(a, 2)] == ["REVIEW_POSTED", "RATING_SUBMITTED"]
+    assert svc.cassandra.home_feed(actor, 20) == []
+    assert svc.cassandra.home_feed(stranger, 20) == []
+
+
+def test_no_integration_hook_is_pending(svc):
+    assert svc.pending_integrations() == []
+
+
+def test_follow_counters_survive_stats_refresh(svc, make_user):
+    a, b = make_user(), make_user()
+    svc.mongo.increment_follow_counters(a["_id"], b["_id"], 1)
+    assert svc.mongo.get_user(a["_id"])["stats"]["following_count"] == 1
+    assert svc.mongo.get_user(b["_id"])["stats"]["followers_count"] == 1
+    svc.mongo.refresh_user_stats(a["_id"])  # runs on every shelf and review action
+    assert svc.mongo.get_user(a["_id"])["stats"]["following_count"] == 1
+    svc.mongo.increment_follow_counters(a["_id"], b["_id"], -1)
+    svc.mongo.increment_follow_counters(a["_id"], b["_id"], -1)  # a repeated unfollow cannot go below zero
+    assert svc.mongo.get_user(a["_id"])["stats"]["following_count"] == 0
+    assert svc.mongo.get_user(b["_id"])["stats"]["followers_count"] == 0
+
+
+def test_deactivate_user_flags_account(svc, make_user):
+    user = make_user()
+    outcome = svc.deactivate_user(user["_id"])
+    assert outcome["deactivated"] is True and outcome["sync"]["dgraph"] == "ok"
+    stored = svc.mongo.get_user(user["_id"])
+    assert stored["active"] is False and stored["deactivated_at"]
+    svc.deactivate_user(user["_id"])
+    assert svc.mongo.get_user(user["_id"])["deactivated_at"] == stored["deactivated_at"]
+    assert user["_id"] not in {u["_id"] for u in svc.mongo.list_users(1000)}
+    assert user["_id"] in {u["_id"] for u in svc.mongo.list_users(1000, include_inactive=True)}
+
+
 @pytest.mark.req("FR-51")
 def test_zz_seed_loader():
     from bookconnect import connections

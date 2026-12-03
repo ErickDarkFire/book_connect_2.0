@@ -16,6 +16,10 @@ def _moment(now, days_ago, step):
 
 
 def build_mongo_documents(seed, now):
+    followers_count, following_count = {}, {}
+    for f in seed["follows"]:
+        following_count[f["follower_id"]] = following_count.get(f["follower_id"], 0) + 1
+        followers_count[f["followee_id"]] = followers_count.get(f["followee_id"], 0) + 1
     users = {}
     for step, u in enumerate(seed["users"]):
         users[u["_id"]] = {
@@ -26,7 +30,12 @@ def build_mongo_documents(seed, now):
             "bio": u["bio"],
             "favorite_genres": u["favorite_genres"],
             "preferences": u["preferences"],
-            "stats": {"books_read": 0, "reviews_count": 0},
+            "stats": {
+                "books_read": 0,
+                "reviews_count": 0,
+                "followers_count": followers_count.get(u["_id"], 0),
+                "following_count": following_count.get(u["_id"], 0),
+            },
             "created_at": _moment(now, u["created_days_ago"], step),
         }
     books = {}
@@ -142,14 +151,28 @@ def load_all(embedder=None, progress=print):
     progress(f"MongoDB: {len(users)} users, {len(books)} books, {len(lists)} list entries, {len(reviews)} reviews")
 
     cassandra = CassandraRepo(connections.cassandra_session(True), settings.activity_max_buckets)
-    for table in ("activity_by_user", "activity_by_user_and_type", "activity_by_book", "status_history_by_user_book", "daily_event_counts"):
+    tables = (
+        "activity_by_user", "activity_by_user_and_type", "activity_by_book", "status_history_by_user_book",
+        "daily_event_counts", "home_feed_by_user",
+    )
+    for table in tables:
         cassandra.session.execute(f"TRUNCATE {table}")
     events, history = build_events(seed, lists, reviews, users, now)
     for at, user_id, kind, book_id, title, details in events:
         cassandra.log_event(user_id, kind, book_id, title, details, at=at)
     for at, user_id, book_id, from_status, to_status in history:
         cassandra.log_status_change(user_id, book_id, from_status, to_status, at=at)
-    progress(f"Cassandra: {len(events)} events, {len(history)} status changes")
+    # Home feed: the same fan-out the service does on every action (FOLLOWED events are not
+    # copied, as in BookConnectService.follow). Follower ids come from the seed follows.
+    followers_of = {}
+    for f in seed["follows"]:
+        followers_of.setdefault(f["followee_id"], []).append(f["follower_id"])
+    usernames = {u["_id"]: u["username"] for u in users}
+    fanned = 0
+    for at, user_id, kind, book_id, title, details in events:
+        if kind != "FOLLOWED" and followers_of.get(user_id):
+            fanned += cassandra.fan_out_event(followers_of[user_id], user_id, usernames[user_id], kind, book_id, title, details, at=at)
+    progress(f"Cassandra: {len(events)} events, {len(history)} status changes, {fanned} home feed entries")
 
     chroma = ChromaRepo(
         connections.chroma_client(),

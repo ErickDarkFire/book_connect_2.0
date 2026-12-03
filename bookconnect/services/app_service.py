@@ -111,7 +111,21 @@ class BookConnectService:
             return {"deactivated": False, "reason": "MongoRepo.deactivate_user is not implemented yet"}
         deactivate(user_id)
         sync = {}
+        # Remember who is connected before the edges disappear, so that the follower/following
+        # counters of those readers can be corrected afterwards (one -1 per removed edge).
+        followers, following = [], []
+        if self.dgraph.enabled:
+            try:
+                followers, following = self.dgraph.followers(user_id), self.dgraph.following(user_id)
+            except Exception as exc:
+                sync["dgraph_edges"] = f"error: {exc.__class__.__name__}: {exc}"
         self._sync(sync, "dgraph", self.dgraph.remove_follows, user_id)
+        counters = self._hook("mongo", "increment_follow_counters")
+        if counters and sync.get("dgraph") == "ok" and (followers or following):
+            for follower_id in followers:
+                self._sync(sync, f"mongodb_counters:{follower_id}", counters, follower_id, user_id, -1)
+            for followee_id in following:
+                self._sync(sync, f"mongodb_counters:{followee_id}", counters, user_id, followee_id, -1)
         return {"deactivated": True, "sync": sync}
 
     def delete_user(self, user_id):

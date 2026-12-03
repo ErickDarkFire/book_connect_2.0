@@ -13,7 +13,9 @@ The Streamlit interface and the command line client belong to Erick. The Dgraph 
 
 ## Prerequisites
 
-- Python 3.11 or 3.12 (the Cassandra driver does not support newer versions reliably)
+- Python 3.11 or 3.12 (the Cassandra driver does not support newer versions reliably). On Python 3.12 the standard
+  `asyncore` module no longer exists, so `requirements.txt` installs `pyasyncore` (only on 3.12 and later);
+  without it the Cassandra driver cannot connect.
 - Docker and Docker Compose
 - About 2 GB of free disk space (the embedding model and the images)
 - Optional: an Anthropic API key for the question-answering feature (RAG). Without it the feature still retrieves and shows sources.
@@ -115,9 +117,11 @@ MongoDB is the source of truth. Every user and book has a single id (`usr_...`, 
 - Rate or review: MongoDB reviews and rating summary, ChromaDB review passage and rating metadata, Dgraph likes edge with the rating as facet, Cassandra events.
 - Follow / unfollow: Dgraph follows edge, MongoDB follower counters, Cassandra event.
 - New or edited book: MongoDB, ChromaDB embedding and description passage, Dgraph Book and Genre nodes.
-- Every activity event is copied to the home feed of the actor's followers (fan-out on write; follower ids come from Dgraph `~follows`).
+- Every activity event is copied to the home feed of the actor's followers (fan-out on write; follower ids come from Dgraph `~follows`). The copies are stored in the Cassandra table `home_feed_by_user` and read with `CassandraRepo.home_feed`.
+- Follower and following counters live in MongoDB (`users.stats.followers_count` / `following_count`, kept by `MongoRepo.increment_follow_counters`); Dgraph stays the store of record for the edges.
+- If you already had the databases created before these two tables/fields existed, run `python -m bookconnect.schema.create_all` once more (no `--reset`) to create `home_feed_by_user` and update the MongoDB validator, then `python -m bookconnect.data.load_all` to rebuild the counters and the feed.
 
-Steps that depend on functions another module has not implemented yet are skipped; `BookConnectService.pending_integrations()` lists them.
+Steps that depend on functions another module has not implemented yet are skipped; `BookConnectService.pending_integrations()` lists them (it is empty when `increment_follow_counters`, `deactivate_user`, `fan_out_event` and `home_feed` are all implemented, as they are now).
 
 ## Dgraph integration (Alejandro)
 
@@ -141,7 +145,7 @@ Graph queries available in the service:
 | `similar_readers(user_id)` | FR-29 | D1: readers ranked by shared liked books |
 | `graph_recommendations(user_id)` | FR-30 | D2: books liked by similar readers, excluding rated and shelf books |
 | `connection_path(user_id, target_id)` | D3 | `shortest` path over `follows` |
-| `deactivate_user(user_id)` | FR-05 | removes every follows edge of the user |
+| `deactivate_user(user_id)` | FR-05 | flags the account in MongoDB, removes every follows edge of the user and corrects the counters of the readers that were connected to it |
 
 To enable it: `docker compose up -d dgraph ratel`, set `DGRAPH_ENABLED=true`, then run `python -m bookconnect.schema.create_all` and `python -m bookconnect.data.load_all`.
 

@@ -30,8 +30,12 @@ USERS_VALIDATOR = {
                 "properties": {
                     "books_read": {"bsonType": ["int", "long"], "minimum": 0},
                     "reviews_count": {"bsonType": ["int", "long"], "minimum": 0},
+                    "followers_count": {"bsonType": ["int", "long"], "minimum": 0},
+                    "following_count": {"bsonType": ["int", "long"], "minimum": 0},
                 },
             },
+            "active": {"bsonType": "bool"},
+            "deactivated_at": {"bsonType": "date"},
             "created_at": {"bsonType": "date"},
         },
     }
