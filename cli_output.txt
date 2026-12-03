@@ -64,3 +64,7 @@ mongodb: ok
 cassandra: ok
 chromadb: ok
 dgraph: disabled
+mongodb: ok
+cassandra: ok
+chromadb: ok
+dgraph: disabled
