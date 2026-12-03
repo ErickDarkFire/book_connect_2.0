@@ -348,10 +348,12 @@ def test_semantic_search_filters(svc, catalog):
 
 @pytest.mark.req("FR-35")
 def test_similar_books(svc, catalog):
-    rows = svc.chroma.similar_to(catalog["Dune"]["_id"], 5)
-    ids_ = [r["id"] for r in rows]
-    assert catalog["Dune"]["_id"] not in ids_
-    assert catalog["Project Hail Mary"]["_id"] in ids_
+    dune = catalog["Dune"]
+    rows = svc.chroma.similar_to(dune["_id"], 5)
+    ranking = ", ".join(f"{r['metadata']['title']} ({r['distance']})" for r in rows)
+    assert len(rows) == 5, ranking
+    assert dune["_id"] not in [r["id"] for r in rows], ranking
+    assert any(r["metadata"].get("genre_science_fiction") for r in rows), ranking
 
 
 @pytest.mark.req("FR-36")

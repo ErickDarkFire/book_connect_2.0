@@ -1,0 +1,419 @@
+{
+  "generated_at": "2026-12-03T08:12:36+00:00",
+  "results": [
+    {
+      "id": "FR-01",
+      "status": "PASS",
+      "tests": [
+        "test_create_user_unique_username_and_email"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-02",
+      "status": "PASS",
+      "tests": [
+        "test_get_profile_by_id_and_username"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-03",
+      "status": "PASS",
+      "tests": [
+        "test_update_profile_and_propagate_display_name"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-04",
+      "status": "PASS",
+      "tests": [
+        "test_delete_user_cascades"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-05",
+      "status": "PASS",
+      "tests": [
+        "test_add_book"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-06",
+      "status": "PASS",
+      "tests": [
+        "test_update_book_propagates_title"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-07",
+      "status": "PASS",
+      "tests": [
+        "test_delete_book_cascades"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-08",
+      "status": "PASS",
+      "tests": [
+        "test_add_to_shelf_and_list_by_status"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-09",
+      "status": "PASS",
+      "tests": [
+        "test_status_change_sets_dates"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-10",
+      "status": "PASS",
+      "tests": [
+        "test_add_to_shelf_and_list_by_status"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-11",
+      "status": "PASS",
+      "tests": [
+        "test_remove_from_shelf"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-12",
+      "status": "PASS",
+      "tests": [
+        "test_progress_capped_by_pages"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-13",
+      "status": "PASS",
+      "tests": [
+        "test_one_review_per_user_and_rating_range"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-14",
+      "status": "PASS",
+      "tests": [
+        "test_review_listing_filters_and_paging"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-15",
+      "status": "PASS",
+      "tests": [
+        "test_review_listing_filters_and_paging"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-16",
+      "status": "PASS",
+      "tests": [
+        "test_rating_summary_and_distribution"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-17",
+      "status": "PASS",
+      "tests": [
+        "test_rating_summary_and_distribution"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-18",
+      "status": "PASS",
+      "tests": [
+        "test_top_rated_books_by_genre"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-19",
+      "status": "PASS",
+      "tests": [
+        "test_shelf_statistics"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-20",
+      "status": "PASS",
+      "tests": [
+        "test_genre_popularity"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-21",
+      "status": "PASS",
+      "tests": [
+        "test_keyword_search"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-22",
+      "status": "PASS",
+      "tests": [
+        "test_also_read"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-23",
+      "status": "PASS",
+      "tests": [
+        "test_one_review_per_user_and_rating_range",
+        "test_schema_validation_rejects_invalid_documents"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-24",
+      "status": "PASS",
+      "tests": [
+        "test_events_and_status_history"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-25",
+      "status": "PASS",
+      "tests": [
+        "test_recent_events_across_buckets"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-26",
+      "status": "PASS",
+      "tests": [
+        "test_events_by_type"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-27",
+      "status": "PASS",
+      "tests": [
+        "test_events_in_date_range"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-28",
+      "status": "PASS",
+      "tests": [
+        "test_activity_for_book"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-29",
+      "status": "PASS",
+      "tests": [
+        "test_merged_timeline",
+        "test_home_feed_fan_out"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-30",
+      "status": "PASS",
+      "tests": [
+        "test_events_and_status_history"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-31",
+      "status": "PASS",
+      "tests": [
+        "test_daily_counts"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-32",
+      "status": "PASS",
+      "tests": [
+        "test_book_embedded_with_cosine"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-33",
+      "status": "PASS",
+      "tests": [
+        "test_semantic_search"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-34",
+      "status": "PASS",
+      "tests": [
+        "test_semantic_search_filters"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-35",
+      "status": "PASS",
+      "tests": [
+        "test_similar_books"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-36",
+      "status": "PASS",
+      "tests": [
+        "test_recommendations_exclude_shelf"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-37",
+      "status": "PASS",
+      "tests": [
+        "test_review_passage_lifecycle"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-38",
+      "status": "PASS",
+      "tests": [
+        "test_rag_answers_with_sources"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-39",
+      "status": "PASS",
+      "tests": [
+        "test_rag_no_relevant_passages"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-40",
+      "status": "PASS",
+      "tests": [
+        "test_delete_book_removes_vectors"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-41",
+      "status": "PASS",
+      "tests": [
+        "test_follow_unfollow_and_counts",
+        "test_connection_path_and_remove_follows",
+        "test_service_follow_updates_graph_counters_and_feed"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-42",
+      "status": "PASS",
+      "tests": [
+        "test_likes_edge_keeps_rating_facet",
+        "test_service_shelf_rating_and_recommendations"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-43",
+      "status": "PASS",
+      "tests": [
+        "test_shelf_edges_are_exclusive",
+        "test_book_node_genres_and_delete_cascade",
+        "test_service_shelf_rating_and_recommendations"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-44",
+      "status": "PASS",
+      "tests": [
+        "test_similar_readers_and_recommendations",
+        "test_service_shelf_rating_and_recommendations"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-45",
+      "status": "PASS",
+      "tests": [
+        "test_same_ids_across_databases"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-46",
+      "status": "PASS",
+      "tests": [
+        "test_sync_report_and_failure_isolation",
+        "test_service_follow_updates_graph_counters_and_feed",
+        "test_service_shelf_rating_and_recommendations"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-47",
+      "status": "MANUAL",
+      "tests": [],
+      "detail": ""
+    },
+    {
+      "id": "FR-48",
+      "status": "MANUAL",
+      "tests": [],
+      "detail": ""
+    },
+    {
+      "id": "FR-49",
+      "status": "PASS",
+      "tests": [
+        "test_settings_from_environment"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-50",
+      "status": "PASS",
+      "tests": [
+        "test_schema_scripts_are_idempotent"
+      ],
+      "detail": ""
+    },
+    {
+      "id": "FR-51",
+      "status": "PASS",
+      "tests": [
+        "test_zz_seed_loader"
+      ],
+      "detail": ""
+    }
+  ]
+}
