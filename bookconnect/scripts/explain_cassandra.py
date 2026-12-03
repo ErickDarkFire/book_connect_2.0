@@ -19,8 +19,7 @@ def run():
         trace = result.get_query_trace()
         print(f"\n{label}\n  rows={len(rows)}  coordinator={trace.coordinator}  duration={trace.duration}")
         for event in trace.events[:8]:
-            print(f"    {event.source_elapsed:>6} us  {event.description}")
-
+            print(f"    {event.source_elapsed}  {event.description}")
 
 if __name__ == "__main__":
     run()

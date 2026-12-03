@@ -1,0 +1,15 @@
+
+Recent events of a user in one monthly partition
+  rows=13  coordinator=172.19.0.2  duration=0:00:00.029082
+    0:00:00.023465  Executing single-partition query on activity_by_user
+    0:00:00.024537  Acquiring sstable references
+    0:00:00.024966  Skipped 0/0 non-slice-intersecting sstables, included 0 due to tombstones
+    0:00:00.026123  Merged data from memtables and 0 sstables
+    0:00:00.026327  Read 13 live rows and 2 tombstone cells
+
+Same user, current month partition
+  rows=0  coordinator=172.19.0.2  duration=0:00:00.001751
+    0:00:00.001054  Executing single-partition query on activity_by_user
+    0:00:00.001231  Acquiring sstable references
+    0:00:00.001366  Skipped 0/0 non-slice-intersecting sstables, included 0 due to tombstones
+    0:00:00.001494  Read 0 live rows and 0 tombstone cells
