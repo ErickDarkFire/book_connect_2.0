@@ -1,0 +1,54 @@
+PS> python -m bookconnect.client.cli reviews bk_005 --min-rating 4
+4/5  @mateo_l  A strong read with a few slow moments. The ideas are big and the science feels thoughtful rather than decorative. I would recommend it.
+
+PS> python -m bookconnect.client.cli follow usr_001 usr_005
+{'followed': True, 'already_following': False, 'sync': {'dgraph': 'ok', 'mongodb_counters': 'ok', 'cassandra': 'ok'}}
+
+PS> python -m bookconnect.client.cli feed usr_001
+2026-12-03 08:22  usr_011  rated "To Kill a Mockingbird" 2/5
+2026-11-30 23:51  usr_011  moved "To Kill a Mockingbird" to read
+2026-11-26 09:21  usr_007  posted a review of "The Hound of the Baskervilles"
+2026-11-26 09:21  usr_007  rated "The Hound of the Baskervilles" 1/5
+2026-11-25 03:27  usr_010  posted a review of "Mistborn: The Final Empire"
+2026-11-25 03:27  usr_010  rated "Mistborn: The Final Empire" 5/5
+2026-11-24 09:41  usr_007  moved "The Hound of the Baskervilles" to read
+2026-11-24 00:30  usr_011  moved "Pedro Paramo" to read
+2026-11-22 21:14  usr_010  moved "Mistborn: The Final Empire" to read
+2026-11-21 07:04  usr_011  moved "To Kill a Mockingbird" to currently reading
+2026-11-19 23:51  usr_011  added "Harry Potter and the Sorcerer's Stone" to want to read
+2026-11-19 14:17  usr_011  added "To Kill a Mockingbird" to want to read
+2026-11-19 08:22  usr_011  moved "One Hundred Years of Solitude" to read
+2026-11-18 11:19  usr_010  added "The Shining" to want to read
+2026-11-17 20:54  usr_007  moved "The Hound of the Baskervilles" to currently reading
+2026-11-17 10:01  usr_010  added "Designing Data-Intensive Applications" to want to read
+2026-11-17 04:07  usr_007  added "The Hound of the Baskervilles" to want to read
+2026-11-17 01:49  usr_007  added "The Great Gatsby" to want to read
+2026-11-14 10:40  usr_010  moved "Harry Potter and the Sorcerer's Stone" to read
+2026-11-14 02:48  usr_011  posted a review of "The Name of the Wind"
+
+PS> python -m bookconnect.client.cli history usr_001 bk_003
+2026-12-03 14:24  none -> want_to_read
+
+PS> python -m bookconnect.client.cli similar bk_005
+bk_029  Fahrenheit 451 (1953)  sim=0.54  avg=3.67 (3)
+bk_010  Foundation (1951)  sim=0.51  avg=4.0 (1)
+bk_006  The Left Hand of Darkness (1969)  sim=0.47  avg=4.0 (3)
+bk_040  The Little Prince (1943)  sim=0.47  avg=4.33 (3)
+bk_004  Mistborn: The Final Empire (2006)  sim=0.47  avg=4.0 (3)
+
+PS> python -m bookconnect.client.cli recommend usr_001
+bk_002  A Wizard of Earthsea (1968)  sim=0.65  avg=0.0 (0)
+bk_020  One Hundred Years of Solitude (1967)  sim=0.59  avg=0.0 (0)
+bk_005  Dune (1965)  sim=0.59  avg=4.0 (1)
+bk_021  Pedro Paramo (1955)  sim=0.58  avg=0.0 (0)
+bk_027  Like Water for Chocolate (1989)  sim=0.55  avg=3.0 (1)
+
+PS> python -m bookconnect.client.cli create-user demo_user demo@example.com "Demo User" --genres "Fantasy,Mystery"
+created usr_c9be0839 {'dgraph': 'ok'}
+
+PS> python -m bookconnect.client.cli add-book "Demo Book" --authors "Jane Doe" --genres "Mystery" --year 2020 --pages 300 --description "A short demo novel about a detective who solves a mystery in a quiet village."
+created bk_ebc3a607 {'chroma': 'ok', 'dgraph': 'ok'}
+
+PS> python -m bookconnect.client.cli remove usr_001 bk_003
+{'removed': True, 'sync': {'cassandra': 'ok', 'cassandra_fanout': 'ok', 'dgraph': 'ok'}}
+

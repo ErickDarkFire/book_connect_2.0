@@ -1,0 +1,87 @@
+=== reviews
+usage: bookconnect reviews [-h] [--min-rating MIN_RATING] book
+
+positional arguments:
+  book
+
+options:
+  -h, --help            show this help message and exit
+  --min-rating MIN_RATING
+=== follow
+usage: bookconnect follow [-h] user target
+
+positional arguments:
+  user
+  target
+
+options:
+  -h, --help  show this help message and exit
+=== feed
+usage: bookconnect feed [-h] user
+
+positional arguments:
+  user
+
+options:
+  -h, --help  show this help message and exit
+=== history
+usage: bookconnect history [-h] user book
+
+positional arguments:
+  user
+  book
+
+options:
+  -h, --help  show this help message and exit
+=== similar
+usage: bookconnect similar [-h] book
+
+positional arguments:
+  book
+
+options:
+  -h, --help  show this help message and exit
+=== recommend
+usage: bookconnect recommend [-h] user
+
+positional arguments:
+  user
+
+options:
+  -h, --help  show this help message and exit
+=== remove
+usage: bookconnect remove [-h] user book
+
+positional arguments:
+  user
+  book
+
+options:
+  -h, --help  show this help message and exit
+=== create-user
+usage: bookconnect create-user [-h] [--genres GENRES]
+                               username email display_name
+
+positional arguments:
+  username
+  email
+  display_name
+
+options:
+  -h, --help       show this help message and exit
+  --genres GENRES
+=== add-book
+usage: bookconnect add-book [-h] --authors AUTHORS --genres GENRES --year YEAR
+                            --pages PAGES --description DESCRIPTION
+                            title
+
+positional arguments:
+  title
+
+options:
+  -h, --help            show this help message and exit
+  --authors AUTHORS
+  --genres GENRES
+  --year YEAR
+  --pages PAGES
+  --description DESCRIPTION

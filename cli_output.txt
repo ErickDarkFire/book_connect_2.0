@@ -1,70 +1,84 @@
-**********************
-Inicio de transcripción de PowerShell
-Hora de inicio: 20261203060715
-Nombre de usuario: DESKTOP-Q0EDE9Q\erick
-Usuario de RunAs: DESKTOP-Q0EDE9Q\erick
-Nombre de configuración: 
-Máquina: DESKTOP-Q0EDE9Q (Microsoft Windows NT 10.0.26300.0)
-Aplicación host: C:\Users\erick\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe\pwsh.exe -noexit -command try { . "c:\Users\erick\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
-Id. de proceso: 23524
-PSVersion: 7.7.0
-PSEdition: Core
-GitCommitId: 7.7.0
-OS: Microsoft Windows 10.0.26300
-Platform: Win32NT
-PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
-PSRemotingProtocolVersion: 2.4
-SerializationVersion: 1.1.0.1
-WSManStackVersion: 3.0
-**********************
-Transcripción iniciada, el archivo de salida es cli_output.txt
-]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli health
-
-]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli users
-
-]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli shelf
-
-]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli user shelf
-
-]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli shelf
-
-]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli add
-
-]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli rate
-
-]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli timeline
-
-]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli search
-
-]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli ask
-
-]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli stats
-
-]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>python -m bookconnect.client.cli top
-
-]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cerick\x5cOneDrive\x5cEscritorio\x5cArchivos_vscode\x5cRepositorios\x5cbook_connect_2.0PS C:\Users\erick\OneDrive\Escritorio\Archivos_vscode\Repositorios\book_connect_2.0> ]633;B
-PS>Stop-Transcript
-**********************
-Fin de transcripción de PowerShell
-Hora de finalización: 20261203060943
-**********************
+PS> python -m bookconnect.client.cli health
 mongodb: ok
 cassandra: ok
 chromadb: ok
-dgraph: disabled
-mongodb: ok
-cassandra: ok
-chromadb: ok
-dgraph: disabled
+dgraph: ok
+
+PS> python -m bookconnect.client.cli users
+usr_006  @andres_p  Andres Perez  read=5
+usr_007  @camila_h  Camila Herrera  read=6
+usr_011  @daniela_c  Daniela Cruz  read=6
+usr_002  @diego_r  Diego Ramirez  read=8
+usr_008  @javier_s  Javier Salinas  read=6
+usr_001  @lucia_m  Lucia Morales  read=6
+usr_004  @marco_t  Marco Torres  read=9
+usr_010  @mateo_l  Mateo Lara  read=6
+usr_012  @pablo_v  Pablo Vega  read=5
+usr_009  @renata_g  Renata Guzman  read=7
+usr_003  @sofia_k  Sofia Kuri  read=4
+usr_005  @valeria_n  Valeria Navarro  read=6
+
+PS> python -m bookconnect.client.cli shelf usr_001
+read               bk_039  Harry Potter and the Sorcerer's Stone  (309 pages)
+read               bk_009  The Martian  (369 pages)
+want_to_read       bk_029  Fahrenheit 451  (0 pages)
+read               bk_001  The Hobbit  (310 pages)
+read               bk_004  Mistborn: The Final Empire  (541 pages)
+read               bk_040  The Little Prince  (96 pages)
+want_to_read       bk_007  Project Hail Mary  (0 pages)
+want_to_read       bk_038  Designing Data-Intensive Applications  (0 pages)
+read               bk_017  The Shining  (447 pages)
+want_to_read       bk_011  And Then There Were None  (0 pages)
+want_to_read       bk_022  To Kill a Mockingbird  (0 pages)
+
+PS> python -m bookconnect.client.cli add usr_001 bk_003 want_to_read
+{'cassandra': 'ok', 'cassandra_fanout': 'ok', 'cassandra_history': 'ok', 'dgraph': 'ok'}
+
+PS> python -m bookconnect.client.cli shelf usr_001 --status want_to_read
+want_to_read       bk_003  The Name of the Wind  (0 pages)
+want_to_read       bk_029  Fahrenheit 451  (0 pages)
+want_to_read       bk_007  Project Hail Mary  (0 pages)
+want_to_read       bk_038  Designing Data-Intensive Applications  (0 pages)
+want_to_read       bk_011  And Then There Were None  (0 pages)
+want_to_read       bk_022  To Kill a Mockingbird  (0 pages)
+
+PS> python -m bookconnect.client.cli rate usr_001 bk_003 5 --text "Great fantasy read"
+{'avg': 4.0, 'count': 3} {'chroma_rating': 'ok', 'chroma_passage': 'ok', 'dgraph': 'ok', 'cassandra_rating': 'ok', 'cassandra_rating_fanout': 'ok', 'cassandra_review': 'ok', 'cassandra_review_fanout': 'ok'}
+
+PS> python -m bookconnect.client.cli timeline usr_001 --limit 5
+2026-12-03 14:24  usr_001  posted a review of "The Name of the Wind"
+2026-12-03 14:24  usr_001  rated "The Name of the Wind" 5/5
+2026-12-03 14:24  usr_001  added "The Name of the Wind" to want to read
+2026-11-25 23:12  usr_001  moved "Harry Potter and the Sorcerer's Stone" to read
+2026-11-19 07:04  usr_001  started following @mateo_l
+
+PS> python -m bookconnect.client.cli timeline usr_001 --type RATING_SUBMITTED
+2026-12-03 14:24  usr_001  rated "The Name of the Wind" 5/5
+2026-11-17 04:46  usr_001  rated "The Martian" 2/5
+2026-11-02 11:59  usr_001  rated "The Hobbit" 5/5
+2026-10-28 12:38  usr_001  rated "Mistborn: The Final Empire" 4/5
+2026-10-13 05:25  usr_001  rated "The Little Prince" 4/5
+2026-09-29 23:12  usr_001  rated "The Shining" 3/5
+
+PS> python -m bookconnect.client.cli search "a mystery with an unexpected ending" --genre Mystery -n 3
+bk_016  The Murder of Roger Ackroyd (1926)  sim=0.45  avg=4.5 (2)
+bk_011  And Then There Were None (1939)  sim=0.43  avg=5.0 (1)
+bk_015  In the Woods (2007)  sim=0.37  avg=0.0 (0)
+
+PS> python -m bookconnect.client.cli ask "Which book is about a detective in a quiet village?"
+The language model could not be reached. These are the passages I retrieved.
+  [1] Catalog description of "The Murder of Roger Ackroyd"  (distance 0.4286)
+  [2] Catalog description of "Pedro Paramo"  (distance 0.4561)
+  [3] Catalog description of "The Hound of the Baskervilles"  (distance 0.5002)
+  [4] Catalog description of "In the Woods"  (distance 0.5612)
+
+PS> python -m bookconnect.client.cli stats usr_001
+{'by_status': {'want_to_read': 6, 'currently_reading': 0, 'read': 6}, 'top_genres': [{'genre': 'Fantasy', 'count': 5}, {'genre': 'Science Fiction', 'count': 3}, {'genre': 'Classic', 'count': 2}, {'genre': 'Adventure', 'count': 1}, {'genre': 'Dystopian', 'count': 1}], 'pages_read': 2072}
+
+PS> python -m bookconnect.client.cli top --genre Mystery
+5.0  (1)  And Then There Were None
+4.5  (2)  The Murder of Roger Ackroyd
+3.0  (1)  Gone Girl
+3.0  (1)  The Girl with the Dragon Tattoo
+2.0  (2)  The Hound of the Baskervilles
+
