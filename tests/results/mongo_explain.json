@@ -1,0 +1,202 @@
+{
+  "Books in a user's Currently Reading list": {
+    "with_index": {
+      "stages": [
+        "FETCH",
+        "IXSCAN"
+      ],
+      "keys_examined": 0,
+      "docs_examined": 0,
+      "returned": 0,
+      "millis": 40
+    },
+    "collection_scan": {
+      "stages": [
+        "SORT",
+        "COLLSCAN"
+      ],
+      "keys_examined": 0,
+      "docs_examined": 132,
+      "returned": 0,
+      "millis": 4
+    }
+  },
+  "Latest reviews of a book": {
+    "with_index": {
+      "stages": [
+        "LIMIT",
+        "FETCH",
+        "IXSCAN"
+      ],
+      "keys_examined": 3,
+      "docs_examined": 3,
+      "returned": 3,
+      "millis": 6
+    },
+    "collection_scan": {
+      "stages": [
+        "SORT",
+        "COLLSCAN"
+      ],
+      "keys_examined": 0,
+      "docs_examined": 55,
+      "returned": 3,
+      "millis": 0
+    }
+  },
+  "Reviews of a book with rating >= 4": {
+    "with_index": {
+      "stages": [
+        "FETCH",
+        "IXSCAN"
+      ],
+      "keys_examined": 1,
+      "docs_examined": 1,
+      "returned": 1,
+      "millis": 2
+    },
+    "collection_scan": {
+      "stages": [
+        "COLLSCAN"
+      ],
+      "keys_examined": 0,
+      "docs_examined": 55,
+      "returned": 1,
+      "millis": 1
+    }
+  },
+  "User by username": {
+    "with_index": {
+      "stages": [
+        "FETCH",
+        "IXSCAN"
+      ],
+      "keys_examined": 1,
+      "docs_examined": 1,
+      "returned": 1,
+      "millis": 0
+    },
+    "collection_scan": {
+      "stages": [
+        "COLLSCAN"
+      ],
+      "keys_examined": 0,
+      "docs_examined": 12,
+      "returned": 1,
+      "millis": 1
+    }
+  },
+  "Books by genre sorted by average rating": {
+    "with_index": {
+      "stages": [
+        "FETCH",
+        "IXSCAN"
+      ],
+      "keys_examined": 6,
+      "docs_examined": 6,
+      "returned": 6,
+      "millis": 4
+    },
+    "collection_scan": {
+      "stages": [
+        "SORT",
+        "COLLSCAN"
+      ],
+      "keys_examined": 0,
+      "docs_examined": 40,
+      "returned": 6,
+      "millis": 3
+    }
+  },
+  "Keyword search over title, authors and description": {
+    "with_index": {
+      "stages": [
+        "TEXT_MATCH",
+        "FETCH",
+        "OR",
+        "IXSCAN",
+        "IXSCAN"
+      ],
+      "keys_examined": 5,
+      "docs_examined": 4,
+      "returned": 4,
+      "millis": 9
+    },
+    "collection_scan": null
+  },
+  "Rating distribution of a book": {
+    "with_index": {
+      "stages": [
+        "PROJECTION_COVERED",
+        "IXSCAN"
+      ],
+      "keys_examined": 3,
+      "docs_examined": 0,
+      "returned": 3,
+      "millis": 35
+    }
+  },
+  "Top rated books (all genres)": {
+    "with_index": {
+      "stages": [
+        "PROJECTION_SIMPLE",
+        "COLLSCAN"
+      ],
+      "keys_examined": 0,
+      "docs_examined": 40,
+      "returned": 40,
+      "millis": 31
+    }
+  },
+  "Top rated books (Mystery)": {
+    "with_index": {
+      "stages": [
+        "PROJECTION_SIMPLE",
+        "FETCH",
+        "IXSCAN"
+      ],
+      "keys_examined": 6,
+      "docs_examined": 6,
+      "returned": 6,
+      "millis": 3
+    }
+  },
+  "Genre popularity": {
+    "with_index": {
+      "stages": [
+        "PROJECTION_SIMPLE",
+        "COLLSCAN"
+      ],
+      "keys_examined": 0,
+      "docs_examined": 132,
+      "returned": 132,
+      "millis": 14
+    }
+  },
+  "User shelf statistics ($facet)": {
+    "with_index": {
+      "stages": [
+        "PROJECTION_SIMPLE",
+        "FETCH",
+        "IXSCAN"
+      ],
+      "keys_examined": 11,
+      "docs_examined": 11,
+      "returned": 11,
+      "millis": 4
+    }
+  },
+  "Readers who finished a book also read": {
+    "with_index": {
+      "stages": [
+        "PROJECTION_SIMPLE",
+        "FETCH",
+        "IXSCAN"
+      ],
+      "keys_examined": 3,
+      "docs_examined": 3,
+      "returned": 3,
+      "millis": 7
+    }
+  }
+}
